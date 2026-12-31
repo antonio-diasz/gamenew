@@ -1,0 +1,52 @@
+<title>Vrum das Cores</title>
+
+<style>
+:root{--ink:#14233b;--card:#ffffff;--go:#17a84a;color-scheme:light}
+html,body{margin:0;height:100%;overflow:hidden;background:#8cc8ff;color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 16px calc(env(safe-area-inset-bottom,0px) + 22px);pointer-events:none}
+#menu>*{pointer-events:auto}
+h1{margin:0;font-size:clamp(38px,12vw,64px);font-weight:900;color:#fff;text-align:center;line-height:1;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-wrap:balance}
+.dock{display:flex;flex-direction:column;align-items:center;gap:16px}
+#swatches{display:flex;gap:14px}
+.sw{width:64px;height:64px;border-radius:50%;border:5px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.sw.sel{outline:5px solid var(--ink)}
+#play{width:104px;height:104px;border-radius:50%;background:var(--go);color:#fff;font-size:52px;border:6px solid #fff;box-shadow:0 7px 0 #0c6b2e;padding-left:14px}
+#tip{font-size:13px;font-weight:700;background:var(--card);border-radius:12px;padding:6px 12px;text-align:center}
+#banner{position:fixed;top:calc(env(safe-area-inset-top,0px) + 76px);left:50%;transform:translateX(-50%);background:var(--card);border-radius:28px;padding:10px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 0 rgba(20,35,59,.25);pointer-events:none;white-space:nowrap}
+.dot{width:56px;height:56px;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.word{font-size:clamp(26px,8vw,40px);font-weight:900}
+.num{font-size:72px;font-weight:900;line-height:1}
+.pips{display:flex;gap:4px;font-size:34px}.pips i{font-style:normal;color:#cfd6e2}.pips i.on{color:#ffb300}
+#hud button,#score{position:fixed}
+#home{top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:52px;height:52px;border-radius:50%;background:var(--card);font-size:24px}
+#home.holding{background:#ffd54a;transform:scale(1.2);transition:transform .8s linear,background .8s linear}
+#hint{position:fixed;top:calc(env(safe-area-inset-top,0px) + 20px);left:74px;background:var(--card);border-radius:14px;padding:8px 12px;font-weight:800}
+.pic{font-size:52px;line-height:1.1}
+#home{touch-action:none}
+#score{top:calc(env(safe-area-inset-top,0px) + 18px);right:12px;background:var(--card);border-radius:20px;padding:6px 14px;font-size:22px;font-weight:900}
+@media (orientation:landscape){#banner{top:calc(env(safe-area-inset-top,0px) + 8px)}h1{font-size:40px}.dock{gap:8px}#play{width:80px;height:80px;font-size:38px}.sw{width:48px;height:48px}#tip{display:none}#menu{padding-block:10px}}
+#map,#sleep{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 76px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);box-sizing:border-box}
+#map{background:radial-gradient(circle at 80% 20%,#a8e06a 0 14%,transparent 15%),radial-gradient(circle at 12% 62%,#57b8f5 0 13%,transparent 14%),#7fce4d;gap:8px}
+#land{position:relative;flex:1;width:100%;max-width:520px;min-height:0}#land svg{position:absolute;inset:0;width:100%;height:100%}
+.place{position:absolute;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;background:var(--card);border:6px solid #fff;box-shadow:0 7px 0 rgba(0,0,0,.25);font-size:48px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)}
+.place span{font-size:13px;font-weight:900}.place.ok{background:#ffe27a}.place.ok::after{content:"⭐";position:absolute;top:-12px;right:-8px;font-size:34px}
+#adult{background:var(--card);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:700;text-align:center}
+#sleep{justify-content:center;background:#17224a;color:#fff;font-size:30px;text-align:center;gap:18px}.moon{font-size:110px}#sleep small{font-size:14px;opacity:.8}
+#hud{position:relative;z-index:5}
+#letter{position:fixed;top:44%;left:50%;transform:translate(-50%,-50%);background:var(--card);border-radius:32px;padding:8px 36px 16px;text-align:center;font-size:26px;font-weight:900;box-shadow:0 8px 0 rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+#letter i{display:block;font-style:normal;font-size:130px;line-height:1.1;color:#e0322a}
+#ini{font-size:13px;font-weight:800;background:var(--card);border-radius:12px;padding:6px 10px}
+@media (orientation:landscape){.place{width:74px;height:74px;font-size:32px}.place span{font-size:11px}#adult{display:none}}
+#map{background:none!important;pointer-events:none}#places{position:fixed;inset:0}#places .place{pointer-events:auto;width:76px;height:76px;font-size:34px;border-width:4px}#places .place span{font-size:11px}#adult{margin-top:auto}#land{position:static}
+</style>
+<canvas id="c" aria-label="Jogo de carro"></canvas>
+<div id="menu"><h1>Vrum das Cores</h1>
+<div class="dock"><label id="ini">Letra do nome da criança (pais): <select id="initial"><option value="">nenhuma</option></select></label><div id="swatches"></div><button id="play" aria-label="Jogar">▶</button><div id="tip">Para os pais: ligue o som e tire o iPhone do silencioso</div></div></div>
+<div id="hud" hidden><button id="home" aria-label="Voltar">🏠</button><div id="score">⭐ 0</div><div id="hint" hidden></div></div>
+<div id="map" hidden><div id="land"><div id="places"></div></div><div id="adult"></div></div>
+<div id="sleep" hidden><div class="moon">🌙</div><b>O carro vai dormir.<br>Tchau, carro!</b><small>Para os pais: toque na casinha para voltar.</small></div>
+<div id="letter" hidden></div>
+<div id="banner" hidden></div>

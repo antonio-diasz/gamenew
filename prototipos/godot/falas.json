@@ -1,0 +1,12 @@
+{
+ "voz": {"nome": "Ju Órus", "voice_id": "R6sklUlDCUbkHWPVctvl", "modelo": "eleven_v4", "gerar": "só depois do plano pago"},
+ "ask_1": "Vamos fazer piquenique? Eu quero uma maçã.",
+ "ask_2": "Agora eu quero duas maçãs.",
+ "ask_3": "Agora eu quero três maçãs.",
+ "count_1": "Uma!", "count_2": "Duas!", "count_3": "Três!", "count_4": "Quatro!", "count_5": "Cinco!",
+ "yes": "Êêê! Você conseguiu!",
+ "more_1": "Ops, ainda falta. Eu quero uma maçã.",
+ "more_2": "Ops, ainda falta. Eu quero duas maçãs.",
+ "more_3": "Ops, ainda falta. Eu quero três maçãs.",
+ "too_many": "Ops, tem maçã demais. Vamos contar juntos?"
+}
