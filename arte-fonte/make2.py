@@ -1,7 +1,7 @@
 # arte da v24: acessorios da loja, carro, piquenique, amigos, itens novos e 4 mundos. Usa as pecas de make.py
 import sys,os
-exec(open('art4_src/make.py').read().split("\nfor n in (sys.argv")[0])
-OUT='godot/piquenique/art5/'
+exec(open('arte-fonte/make.py').read().split("\nfor n in (sys.argv")[0])
+OUT='art/'
 def torus(loc,R,r,m,rot=(0,0,0),sc=(1,1,1)):
     bpy.ops.mesh.primitive_torus_add(location=loc,rotation=rot,major_radius=R,minor_radius=r,major_segments=72,minor_segments=18); o=bpy.context.object; o.scale=sc; return finish(o,m)
 def prisma(pts,d,m,bev=.1,y=0):

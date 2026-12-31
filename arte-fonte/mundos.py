@@ -1,5 +1,5 @@
 import sys
-exec(open('art4_src/make2.py').read().split("\nif __name__")[0])
+exec(open('arte-fonte/make2.py').read().split("\nif __name__")[0])
 # chao em y crescente = longe. camera em perspectiva olhando do sul
 def nuvem(x,y,z,s,c='FFFFFF'):
     w=mat(c,.9,.2); [ball((x+a*s,y,z+b*s),(r*s,r*s*.6,r*s*.8),w) for a,b,r in [(0,0,1),(-1,-.2,.7),(1.05,-.15,.75),(.4,.45,.7)]]

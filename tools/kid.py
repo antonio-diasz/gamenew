@@ -6,14 +6,14 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();pg=await b.new_page(viewport={'width':390,'height':844});errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)));ev=pg.evaluate;w=pg.wait_for_timeout
-    await pg.goto(PAGINA);await w(1500);await pg.mouse.click(195,541);await w(800);await ev("go('banho')");await w(800)
+    await pg.goto(PAGINA);await w(1500);await pg.mouse.click(195,541);await w(800);await ev("go('jogo',7)");await w(800)
     async def P(x,y): return await ev(f'[OX+{x}*SCALE,OY+{y}*SCALE]')
     T=time.time();g={};shots=set()
     while time.time()-T<180:
-      st=await ev('[scene,S.lv,S.step,!!winT,t<S.pause,t]')
+      st=await ev("[scene==='jogo'?'banho':scene,N,S.step,!!winT,t<S.pause,t]")
       if st[0]!='banho':break
       if st[3]:
-        if f'f{st[1]}' not in shots: await w(1200);await pg.screenshot(path=f'kd_{st[1]}3.png');shots.add(f'f{st[1]}')
+        if f'f{st[1]}' not in shots: await w(1200);await pg.screenshot(path=f'/tmp/kd_{st[1]}3.png');shots.add(f'f{st[1]}')
         await w(500);continue
       if st[4]: await w(200);continue
       if st[2]==0: c=await ev('(()=>{const q=banho.alvo();return [q.x,q.y,140,60]})()')
@@ -27,8 +27,8 @@ async def main():
       await pg.mouse.move(*await P(*a));await pg.mouse.down()
       for i in range(1,11):
         await pg.mouse.move(*await P(a[0]+(z[0]-a[0])*i/10,a[1]+(z[1]-a[1])*i/10));await w(35)
-      if (st[1],st[2]) not in shots: await pg.screenshot(path=f'kd_{st[1]}{st[2]}.png');shots.add((st[1],st[2]))
+      if (st[1],st[2]) not in shots: await pg.screenshot(path=f'/tmp/kd_{st[1]}{st[2]}.png');shots.add((st[1],st[2]))
       await pg.mouse.up();await w(150)
       k=(st[1],st[2]);g[k]=g.get(k,0)+1
-    print(g,round(time.time()-T),await ev('[scene,!!stars.banho]'),errs);await b.close()
+    print(g,round(time.time()-T),await ev('[scene,feita(7)]'),errs);await b.close()
 asyncio.run(main())

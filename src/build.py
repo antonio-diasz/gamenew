@@ -13,6 +13,12 @@ for n in ['vaca','sapo','pato','porco','shower','toothbrush','banana','sponge','
 b=io.BytesIO(); Image.open('art/estrategia_bg_calmo.jpg').convert('RGB').save(b,'JPEG',quality=85); art['bg_calmo']='data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
 for n in ['fecha','boca']:
     b=io.BytesIO(); Image.open(f'art/caca_{n}.png').save(b,'WEBP',quality=90); art['caca_'+n]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+N5=['laco','bone','palha','coroa','lenco','oculos','cachecol','capa','capa_no','carro_azul','carro_amarelo','bandeira','bola','toalha_azul','pipa','barraca','flor','florcabeca','chapeu_pato','gravata','lenco_porco','cadeado','lojinha','pote','prato','joaninha','concha','peixe','borboleta','morango']
+for n in N5:
+    im=Image.open(f'art/{n}.png').convert('RGBA'); im=im.crop(im.getbbox()); im.thumbnail((400,400)); b=io.BytesIO(); im.save(b,'WEBP',quality=88)
+    art[n]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+for n in ['fazenda','lago','praia','noite']:
+    b=io.BytesIO(); Image.open(f'art/bg_{n}.png').convert('RGB').save(b,'JPEG',quality=84); art['bg_'+n]='data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
 voice={os.path.basename(f)[:-4]:base64.b64encode(open(f,'rb').read()).decode() for f in glob.glob('audio/*.mp3')}
 html='''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>O passeio da Cacá</title>

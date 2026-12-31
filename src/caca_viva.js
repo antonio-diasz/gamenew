@@ -65,6 +65,7 @@ function CacaViva(im){
    const resp=Math.sin(t*(hum==='dorme'?1.1:1.9))*.016,ri=hum==='ri'?Math.abs(Math.sin(t*9))*.018:0,sy=1+m.sy.x*.16-ri;
    gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT);if(suja){gl.activeTexture(gl.TEXTURE3);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pele);suja=false;}
    gl.uniform2f(u.res,cv.width,cv.height);gl.uniform4f(u.cab,m.gira.x+tr*.09,m.cx.x+tr*16,m.cy.x+(hum==='mastiga'?Math.sin(t*15)*3:0),0);gl.uniform4f(u.cor,resp,1/sy,sy,m.inc.x+tr*.03);
+   this.P={sy,inc:m.inc.x+tr*.03,gira:m.gira.x+tr*.09,cx:m.cx.x+tr*16,cy:m.cy.x+(hum==='mastiga'?Math.sin(t*15)*3:0)};/* para vestir os acessorios */
    gl.uniform2f(u.ore,m.oe.x*1.6-tr*.5,m.od.x*1.6-tr*.5);gl.uniform4f(u.ded,dedo[0],dedo[1],m.fx.x,m.fy.x);gl.uniform4f(u.rosto,this.f,Math.max(0,Math.min(1,m.boca.x)),m.gx.x,m.gy.x);gl.uniform1f(u.molhado,this.molhado);
    gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0);},
   /* x = centro, y = pes */
