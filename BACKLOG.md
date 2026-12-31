@@ -11,8 +11,8 @@ Problema: a criança escolhe o pato e entra o sapo.
 **Aceite:** nenhum toque escolhe outro item, em nenhuma fase.
 
 ## PBI-2 Base do projeto
-- [ ] 2.1 `src/build.py` gerar o `index.html` só com arquivos deste repositório (hoje usa caminhos externos)
-- [ ] 2.2 Trazer o robô de teste para `tools/`
+- [x] 2.1 `src/build.py` gerar o `index.html` só com arquivos deste repositório (hoje usa caminhos externos)
+- [x] 2.2 Trazer o robô de teste para `tools/`
 
 **Aceite:** clonar, gerar e testar funciona em qualquer máquina.
 
