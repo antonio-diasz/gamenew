@@ -25,6 +25,8 @@ SAVES=[('lixo','lixo{',0,[]),('nulo','null',0,[]),('numero','7',0,[]),('f texto'
  ('itens sem estrelas',json.dumps(dict(f=[0],itens=['coroa','laco'],uso=['coroa'])),1,None),
  ('nome interno do JavaScript',json.dumps(dict(f=T50,itens=['constructor','__proto__','toString','laco'],uso=['__proto__','laco'])),50,['laco']),
  ('item dentro de lista',json.dumps(dict(f=T50,itens=[['laco'],['laco'],'bone'],uso=[])),50,['bone']),
+ ('itens e uso que não são lista',json.dumps(dict(f=T50,itens=7,uso={'a':1})),50,[]),
+ ('uso que não é lista',json.dumps(dict(f=T50,itens=['laco'],uso=7)),50,['laco']),
  ('html no nome',json.dumps(dict(f=T50,itens=['<img src=x onerror=window.XSS=1>'],uso=['<script>XSS=1</script>'])),50,[]),
  ('lista enorme',json.dumps(dict(f=T50,itens=['z%d'%i for i in range(200000)])),50,[])]
 falhou=[]
