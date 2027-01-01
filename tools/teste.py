@@ -18,7 +18,7 @@ async def main():
     for q in range(5):
       for j in range(4):
         await ev("S.ocupa=0"); antes=await ev('[SAVE.itens.slice(),saldo()]')
-        await ev(f'toc(CEL[{j}][0]+90,CEL[{j}][1]-80)'); await w(2000);await ev('toc(SIM.x,SIM.y)'); d=await ev('[SAVE.itens.slice(),saldo()]');it=await ev(f'S.itens[{j}]')
+        await ev(f'toc(CEL[{j}][0]+90,CEL[{j}][1]-80)'); await pg.wait_for_function('!S.prova||t>S.prova.t+1.1',timeout=60000);await ev('toc(SIM.x,SIM.y)'); d=await ev('[SAVE.itens.slice(),saldo()]');it=await ev(f'S.itens[{j}]')
         novo=[x for x in d[0] if x not in antes[0]]
         if novo!=[it['id']] or d[1]!=antes[1]-it['e']: ruim.append((q,j,novo,it['id'],d[1]))
         await w(int(it['e']*750+1200))
