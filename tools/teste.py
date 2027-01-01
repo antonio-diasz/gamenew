@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright
 T="""window.f=(n,x,y)=>cv.dispatchEvent(new PointerEvent(n,{clientX:OX+x*SCALE,clientY:OY+y*SCALE,pointerId:7,bubbles:true}));window.arr=(a,b,c,d)=>{f('pointerdown',a,b);for(let i=1;i<=8;i++)f('pointermove',a+(c-a)*i/8,b+(d-b)*i/8);f('pointerup',c,d);};window.toc=(x,y)=>{f('pointerdown',x,y);f('pointerup',x,y);};0"""
 async def main():
   async with async_playwright() as p:
-    b=await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);c=await b.new_context(viewport={'width':390,'height':844});pg=await c.new_page();errs=[]
+    b=await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);c=await b.new_context(viewport={'width':390,'height':844},bypass_csp=True);pg=await c.new_page();errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)));ev=pg.evaluate;w=pg.wait_for_timeout
     async def abre(s=None):
       if s: await ev("s=>localStorage.setItem(CHAVE,s)",json.dumps(s))
