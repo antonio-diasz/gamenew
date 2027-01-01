@@ -6,19 +6,15 @@
 
 1. Antes de começar: os eixos envolvidos analisam o pedido e aprovam o plano.
 2. Antes de publicar: o especialista em jogos, o design e o revisor aprovam o resultado (a pedagoga também, quando mexe nas brincadeiras).
-3. O coordenador distribui e junta as respostas; não faz o trabalho sozinho.
-4. Sem aprovação registada no pull request, não se publica.
+3. Sem aprovação registada no pull request, não se publica.
 
-Papéis da equipe que trabalha no jogo. Cada arquivo descreve um.
+## Equipe (reduzida em 1 de janeiro de 2027, a pedido do dono)
 
-- [Diretor](diretor.md): Define o rumo e dá a palavra final sobre qualidade.
-- [Coordenador](coordenador.md): Distribui o trabalho e junta as respostas.
-- [Estrategista](estrategista.md): Estuda o mercado e o que faz um jogo infantil dar certo.
-- [Pedagoga](pedagoga.md): Garante que cada brincadeira ensina algo adequado à idade.
-- [Especialista em jogos](jogos.md): Desenha a mecânica e a diversão.
-- [Designer de interface e arte](ux.md): Cuida do visual e da facilidade de uso.
-- [Dono do produto](po.md): Organiza o que fazer e em que ordem.
-- [Jurídico](juridico.md): Cuida de direitos de uso de arte, voz e nome.
-- [Desenvolvedor](desenvolvedor.md): Cuida do código e do controle de versões.
-- [Revisor](revisor.md): Última barreira antes de publicar.
-- [Segurança](seguranca.md): Testa o jogo contra ataques e protege o repositório.
+- [Especialista em jogos](jogos.md): desenha as brincadeiras e programa o jogo.
+- [Revisor](revisor.md): procura bugs, cuida da [segurança](seguranca.md) e do código.
+- [Designer de interface e arte](ux.md): cuida do visual e da facilidade de uso.
+- [Pedagoga](pedagoga.md): só entra quando as brincadeiras mudam.
+
+O teste de segurança semanal, às segundas, continua.
+
+Os outros arquivos desta pasta ficam guardados como referência e não são usados como agentes.
