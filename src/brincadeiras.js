@@ -357,7 +357,7 @@ const musica={
  rodada(){S.err=0;S.fim=0;S.seq=[];for(let i=0;i<F.n[S.n];i++)S.seq.push(sorteia([0,1,2].filter(k=>k!==S.seq[i-1]))[0]);musica.toca(.7);},
  toca(d){S.ini=t+d;S.pos=-1;S.ouve=true;S.i=0;},
  acende(k){S.luz[k]=1;tone(VG[k].n,.7,.16,0,'sine');},
- down(p){if(S.ouve||S.fim)return;const v=perto(VG.map((v,i)=>({i,x:v.x,y:v.y})),p,240);if(!v)return;musica.acende(v.i);if(v.i!==S.seq[S.i]){S.err++;prox(.8,()=>musica.toca(.5));return;}
+ down(p){if(S.ouve||S.fim)return;const v=perto(VG.map((v,i)=>({i,x:v.x,y:v.y})),p,240);if(!v)return;musica.acende(v.i);if(v.i!==S.seq[S.i]){/* errar nao apaga o que ja foi repetido: o certo volta a brilhar */S.err++;prox(.9,()=>musica.acende(S.seq[S.i]));return;}
   if(++S.i>=S.seq.length){S.fim=t;prox(.8,()=>{certo(540,1300,4);prox(1.4,()=>{S.n++;if(S.n>=F.n.length)win();else musica.rodada();});});}},
  dica(){const v=!S.ouve&&!S.fim&&VG[S.seq[S.i]];return v&&{de:v};},
  draw(){escuro([],.3);if(S.ouve&&t>S.ini){const i=Math.floor(t-S.ini);if(i>S.pos){if(i<S.seq.length){S.pos=i;musica.acende(S.seq[i]);}else{S.ouve=false;S.idle=t;}}}

@@ -20,7 +20,18 @@ Quando uma brincadeira volta no mesmo mapa, a regra muda: primeiro é só fazer,
 
 **Como testar:** abrir o mapa 2 em diante; `python3 tools/novas.py` tira fotos de cada fase em `/tmp`.
 
-**Resultado:**
-@@RES@@
+**Resultado (navegador, toques simulados):**
+
+- `tools/bot.py` acaba as 50 fases com um quarto de toques errados, sem erro nem fase presa.
+- `tools/novas.py`: as 40 fases acabam seguindo a mão e só com toques simples. As fases antigas (15, 19, 25, 29 e 45) não foram feitas só com toques ao acaso; as novas foram.
+- Fases 1 a 10 e mapa 1: imagem igual à da versão anterior, pixel a pixel.
+- `tools/teste.py` e `tools/seguranca.py`: sem falhas.
+- Com a mudança do PR #13 junta, 200 partidas de fuzz sem falhas. Há um conflito pequeno em `src/game.js`: ficam as duas mudanças.
+
+**Correções da revisão incluídas:**
+
+- Bichos e frutas sem voz: o erro já tem som, e a mão aparece em 4 a 9 s (antes 18 s).
+- A casinha volta ao mapa onde a criança estava, também a partir da loja.
+- O ícone do banho do porco mostra o porco, e a melodia do padrão repete em todas as rondas. Nenhuma fase usa estas duas agora.
 
 **Falta antes de juntar:** aprovação do design, da pedagoga e do revisor, e um teste no iPhone com uma criança.
