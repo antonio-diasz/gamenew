@@ -22,6 +22,21 @@ Sem problema: injeção de HTML pelo save, pedidos à rede, `eval` no código do
 - **CSP:** bloqueia rede, scripts externos, `eval` e formulários. Scripts escritos dentro da página continuam permitidos, porque o jogo é um arquivo único.
 - **Áudio:** sem suporte, o jogo segue mudo.
 
+## Segunda ronda
+
+Milhares de partidas simuladas, com três dedos ao mesmo tempo, aparelho girando, minimizar, sair a meio e saves estragados. Depois de cada uma, a fase tem de poder ser acabada e as estrelas têm de estar certas.
+
+| Gravidade | Achado | Estado |
+|---|---|---|
+| Média | Jogo aberto em duas abas: a mais antiga apagava as estrelas e as compras da outra | Corrigido: cada aba traz o que a outra gravou, e o número de estrelas nunca diminui |
+| Baixa | Janela sem tamanho durante um toque fazia as peças sumirem, e a fase não acabava | Corrigido: o jogo espera a janela voltar |
+| Baixa | Outro site podia mostrar o jogo dentro de uma moldura, com anúncios à volta | Corrigido na página oficial: aparece um aviso que leva ao jogo |
+| Baixa | Script injetado depois de o jogo carregar poderia correr | Corrigido na página oficial: nenhum script novo corre |
+
+Sem problema: recarregar logo depois de ganhar ou de comprar, perder a placa de vídeo, girar o aparelho e tocar com vários dedos.
+
+A proteção contra molduras e contra scripts novos só liga em endereços `github.io`, para não mexer no artefato. Se o jogo mudar de endereço, é preciso atualizar `OFICIAL` em `src/game.js`.
+
 ## O que o dono deve fazer no GitHub
 
 1. **Settings → Rules → Rulesets:** criar uma regra para `main` e `gh-pages` com "Restrict deletions" e "Block force pushes". Em `main`, também "Require a pull request before merging".
@@ -35,4 +50,4 @@ Os itens 2, 3 e 4 não puderam ser lidos nesta revisão. A busca de senhas do Gi
 
 ## O que não dá para garantir
 
-O jogo roda inteiro no aparelho de quem joga. Qualquer pessoa pode copiar o arquivo, alterar a própria cópia ou dar estrelas a si mesma. Isso não muda o jogo publicado: só quem tem acesso de escrita ao repositório consegue isso.
+O jogo roda inteiro no aparelho de quem joga. Qualquer pessoa pode copiar o arquivo, alterar a própria cópia ou dar estrelas a si mesma. Quem copiar o arquivo também pode tirar as proteções da cópia. Com as duas abas abertas, se as duas comprarem no mesmo instante, vale a última compra; as estrelas ficam. Isso não muda o jogo publicado: só quem tem acesso de escrita ao repositório consegue isso.

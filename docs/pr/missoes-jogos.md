@@ -26,12 +26,12 @@ Quando uma brincadeira volta no mesmo mapa, a regra muda: primeiro é só fazer,
 - `tools/novas.py`: as 40 fases acabam seguindo a mão e só com toques simples. As fases antigas (15, 19, 25, 29 e 45) não foram feitas só com toques ao acaso; as novas foram.
 - Fases 1 a 10 e mapa 1: imagem igual à da versão anterior, pixel a pixel.
 - `tools/teste.py` e `tools/seguranca.py`: sem falhas.
-- Com a mudança do PR #13 junta, 200 partidas de fuzz sem falhas. Há um conflito pequeno em `src/game.js`: ficam as duas mudanças.
 
 **Correções da revisão incluídas:**
 
 - Bichos e frutas sem voz: o erro já tem som, e a mão aparece em 4 a 9 s (antes 18 s).
 - A casinha volta ao mapa onde a criança estava, também a partir da loja.
+- Save editado à mão com `itens` ou `uso` que não são lista já não zera as estrelas (pedido na revisão do PR #13); o caso está em `tools/seguranca.py`.
 - O ícone do banho do porco mostra o porco, e a melodia do padrão repete em todas as rondas. Nenhuma fase usa estas duas agora.
 
 **Falta antes de juntar:** aprovação do design, da pedagoga e do revisor, e um teste no iPhone com uma criança.
