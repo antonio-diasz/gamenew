@@ -41,7 +41,7 @@ async def main():
       P.x=P.hx;P.y=P.hy;Z.x=Z.hx;Z.y=Z.hy;S.lock=0;arr(P.x,P.y,aZ.x,aZ.y);r.pato_solto_na_sombra_do_sapo_entrou=!!P.em;S.lock=0;t+=2;P.x=P.hx;P.y=P.hy;arr(P.x,P.y,540,2200);r.solto_longe_entrou=!!P.em;arr(P.x,P.y,aP.x+90,aP.y+60);r.pato_na_sombra_do_pato=P.em===aP;return r;}"""))
     # voz: toda vez que comeca um pedido, a tela mostra o mesmo pedido
     await ev("""()=>{window.V=[];let l=null;setInterval(()=>{if(src!==l){l=src;if(src)V.push([src.k,scene==='jogo'?S.want:null,!!S.wait,+(t-(S.idle||0)).toFixed(1)]);}},15)}""")
-    for n in (0,1,3,10,20):
+    for n in (0,1,3,5,9):
       await ev(f"go('jogo',{n})")
       for i in range(60):
         await w(350)
