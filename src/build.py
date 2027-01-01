@@ -20,9 +20,10 @@ for n in N5:
 for n in ['fazenda','lago','praia','noite']:
     b=io.BytesIO(); Image.open(f'art/bg_{n}.png').convert('RGB').save(b,'JPEG',quality=84); art['bg_'+n]='data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
 voice={os.path.basename(f)[:-4]:base64.b64encode(open(f,'rb').read()).decode() for f in glob.glob('audio/*.mp3')}
+# CSP: o jogo nao usa rede; so corre o que vem dentro do proprio ficheiro
 html='''<!doctype html>
 <!-- O passeio da Cacá © 2027 Antonio Dias. Todos os direitos reservados. Proibido copiar ou redistribuir sem autorização. -->
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>O passeio da Cacá</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>O passeio da Cacá</title>
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#8fd16a}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#err{position:fixed;left:0;right:0;bottom:0;padding:12px;background:#fff;color:#b00;font:14px sans-serif}</style></head>
 <body><canvas id="c"></canvas><div id="err" hidden></div>
 <script>const ART='''+json.dumps(art)+''';const VOICE='''+json.dumps(voice)+''';</script>
