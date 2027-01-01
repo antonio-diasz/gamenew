@@ -5,8 +5,14 @@ const img={};for(const k in ART){img[k]=new Image();img[k].src=ART[k];}
 /* ---- som ---- */
 let ac,buf={},src=null,queue=[],beat=0,nextT=0;
 function audio(){if(navigator.audioSession)navigator.audioSession.type='playback';if(ac){if(ac.state!=='running')ac.resume().catch(()=>{});return;}ac=new (window.AudioContext||window.webkitAudioContext)();
- for(const k in VOICE){const b=atob(VOICE[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);ac.decodeAudioData(u.buffer,d=>buf[k]=d);}
+ carrega();
 }
+/* ---- idioma: as falas e os textos trocam juntos ---- */
+const CHAVE_IDIOMA='caca-idioma';let LANG='pt',VOICE=VOZES.pt;
+const poeIdioma=l=>{LANG=l in VOZES?l:'pt';VOICE=Object.assign({},VOZES.pt,VOZES[LANG]);};
+try{poeIdioma(localStorage.getItem(CHAVE_IDIOMA));}catch(_){}
+function carrega(){if(!ac)return;const dele=buf={};for(const k in VOICE){const b=atob(VOICE[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);ac.decodeAudioData(u.buffer,d=>dele[k]=d);}}
+function idioma(l){if(l===LANG)return;hush();poeIdioma(l);try{localStorage.setItem(CHAVE_IDIOMA,LANG);}catch(_){}carrega();}
 function tone(f,dur,vol,when,type){if(!ac)return;const w=when||ac.currentTime,o=ac.createOscillator(),a=ac.createGain();o.type=type||'triangle';o.frequency.value=f;
  a.gain.setValueAtTime(0,w);a.gain.linearRampToValueAtTime(vol,w+.02);a.gain.exponentialRampToValueAtTime(.001,w+dur);o.connect(a).connect(ac.destination);o.start(w);o.stop(w+dur+.05);}
 const pop=(f=700)=>{tone(f,.14,.18,0,'sine');if(ac)tone(f*1.5,.16,.12,ac.currentTime+.06,'sine');};
@@ -363,7 +369,7 @@ const banho={
    if(!S.foam.length){S.vazio=S.vazio||t;if((S.wet||0)>2||((S.wet||0)>0&&t-S.vazio>1.2)){S.wet=0;S.vazio=0;banho.next();}}}
   for(const d of S.drops){d.y+=d.v*dt;d.life-=dt;spr('bolha',d.x,d.y,30);}S.drops=S.drops.filter(d=>d.life>0);
   for(let i=0;i<3;i++){const x0=540+(i-1)*90;oval(x0,155,30,30,'#fff8e7');oval(x0,155,20,20,i<st?'#ffca28':i===st?'#90caf9':'#d7ccc8');}
-  if(winT){toalha(540,1290,260);card(540,310,640,140);g.fillStyle='#1565c0';g.textAlign='center';g.font='bold 62px ui-rounded,system-ui,sans-serif';g.fillText(pig?'Porquinho limpinho!':'Cacá limpinha!',540,332);g.textAlign='left';return;}
+  if(winT){toalha(540,1290,260);card(540,310,640,140);g.fillStyle='#1565c0';g.textAlign='center';g.font='bold 62px ui-rounded,system-ui,sans-serif';g.fillText(pig?TXT[LANG].porco:TXT[LANG].caca,540,332);g.textAlign='left';return;}
   if(S.pick){for(const m of FERR){const k=S.bal>t-.6&&S.qual===m.i?Math.sin(t*22)*10:0,certo=S.err&&m.i===st?1+Math.sin(t*5)*.06:1;spr('placa',m.x+k,m.y,320*certo);if(m.i===2)toalha(m.x+k,m.y,190);else spr(['sponge','shower'][m.i],m.x+k,m.y,[200,130][m.i]);}return;}
   card(540,330,240,230);if(st===2)toalha(540,330,170);else spr(['sponge','shower'][st],540,330,[190,120][st]);
   if(!S.drag){S.sp.x+=(SPONGE.x-S.sp.x)*.1;S.sp.y+=(SPONGE.y-S.sp.y)*.1;oval(x,y,190,160,'rgba(255,255,255,.5)');}
@@ -506,10 +512,18 @@ function provaDraw(){const{i,j,t:t0}=S.prova,s=saldo(),da=s>=i.e,no=S.nao&&S.nao
  g.strokeStyle='#fff';g.lineWidth=38;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(SIM.x+dx-62,SIM.y+4);g.lineTo(SIM.x+dx-16,SIM.y+52);g.lineTo(SIM.x+dx+70,SIM.y-46);g.stroke();g.lineCap='butt';g.globalAlpha=1;}
 function alegra(){S.ri=t+1.3;hopT=t;const c=viva();if(c){c.pula();c.humor('ri',1.3);}}
 /* ---- fim: despedida; nada e apagado ---- */
-const JUNTOS=['Façam juntos o som de um bicho.','No lanche, digam o nome de uma fruta.','Contem juntos dois sapatos.','No banho, digam as partes do corpo.','Procurem em casa uma coisa azul.','Achem duas meias iguais.','Brinquem de sombra com as mãos.','Achem uma colher grande e uma pequena.'];
+const TXT={pt:{porco:'Porquinho limpinho!',caca:'Cacá limpinha!',juntos:'Agora juntos (para o adulto)',ideias:['Façam juntos o som de um bicho.','No lanche, digam o nome de uma fruta.','Contem juntos dois sapatos.','No banho, digam as partes do corpo.','Procurem em casa uma coisa azul.','Achem duas meias iguais.','Brinquem de sombra com as mãos.','Achem uma colher grande e uma pequena.']},
+ en:{porco:'Clean piggy!',caca:'Cacá is clean!',juntos:'Now together (for the grown-up)',ideias:['Make an animal sound together.','At snack time, name a fruit.','Count two shoes together.','At bath time, name body parts.','Find something blue at home.','Find two matching socks.','Play shadows with your hands.','Find a big spoon and a small one.']},
+ es:{porco:'¡Cerdito limpio!',caca:'¡Cacá está limpia!',juntos:'Ahora juntos (para el adulto)',ideias:['Hagan juntos el sonido de un animal.','En la merienda, digan el nombre de una fruta.','Cuenten juntos dos zapatos.','En el baño, nombren las partes del cuerpo.','Busquen en casa algo azul.','Busquen dos calcetines iguales.','Jueguen a las sombras con las manos.','Busquen una cuchara grande y una pequeña.']}};
+/* ---- painel de idiomas na tela inicial ---- */
+const AJUSTE={x:940,y:260},IDIOMAS=[['pt','Português'],['en','English'],['es','Español']];let painel=false;
+const temPainel=()=>Object.keys(VOZES).length>1,botoes=()=>IDIOMAS.filter(i=>i[0] in VOZES).map(([l,n],i)=>({l,n,x:540,y:800+i*260}));
+function engrenagem(){spr('placa',AJUSTE.x,AJUSTE.y,200);g.save();g.translate(AJUSTE.x,AJUSTE.y);g.fillStyle='#7a4a22';for(let i=0;i<8;i++){g.rotate(Math.PI/4);g.fillRect(-11,-62,22,30);}oval(0,0,44,44,'#7a4a22');oval(0,0,18,18,'#fff3dc');g.restore();}
+function painelDraw(){g.fillStyle='rgba(40,25,10,.55)';g.fillRect(-2000,-2000,5080,6340);for(const b of botoes()){const da=b.l===LANG;caixa(540,b.y,760,200,90);if(da){g.strokeStyle='#4fae3a';g.lineWidth=20;g.beginPath();g.roundRect(160,b.y-100,760,200,90);g.stroke();}num(b.n,540,b.y,80);}}
+function painelToque(p){const b=botoes().find(b=>Math.abs(p.x-b.x)<380&&Math.abs(p.y-b.y)<115);if(b){idioma(b.l);pop(880);}painel=false;}
 function fimDraw(){for(let i=0;i<14;i++)spr('estrela',(i*263)%1000+40,(i*431)%560+260,34+Math.sin(t*2+i)*8);
  if(uso('barraca'))spr('barraca',540,1010,620);shadow(540,1490,250);cap(540,1140,'happy',500);[['vaca',170,1330],['pato',905,1340],['sapo',235,1620],['porco',850,1630]].forEach(([k,x,y],i)=>{shadow(x,y+130,100);fit(k,x,y-Math.abs(Math.sin(t*2.2+i))*14,280);});
- caixa(540,1990,1000,220,80);g.fillStyle='#3b2a20';g.textAlign='center';g.font='bold 44px ui-rounded,system-ui,sans-serif';g.fillText('Agora juntos (para o adulto)',540,1955);g.font='46px ui-rounded,system-ui,sans-serif';g.fillText(JUNTOS[S.j===undefined?S.j=Math.random()*JUNTOS.length|0:S.j],540,2035);g.textAlign='left';}
+ caixa(540,1990,1000,220,80);g.fillStyle='#3b2a20';g.textAlign='center';g.font='bold 44px ui-rounded,system-ui,sans-serif';g.fillText(TXT[LANG].juntos,540,1955);g.font='46px ui-rounded,system-ui,sans-serif';g.fillText(TXT[LANG].ideias[S.j===undefined?S.j=Math.random()*TXT.pt.ideias.length|0:S.j],540,2035);g.textAlign='left';}
 /* ---- ajuda: depois de 9 s repete o pedido; na segunda vez a maozinha mostra ---- */
 function repete(){const g_=F.g;if(g_==='bicho')bicho.pede(true);else if(g_==='dar'||g_==='balao')say(cade(S.want),true);else if(g_==='contar')contar.pede(true);else if(g_==='quant')say('count_'+S.want,true);else if(g_==='banho')say(F.porco?'is_porco':'bath',true);
  else if(g_==='feira'){const a=S.al.find(aberto);if(a)say(cade(a.q),true);}else if(g_==='padrao'||g_==='intruso'){S.mel=t;S.tocou=-1;S.fase=0;}else if(g_==='puzzle'&&cade(S.q.k)in VOICE)say(cade(S.q.k),true);}
@@ -522,7 +536,7 @@ const pt=e=>({x:(e.clientX-OX)/SCALE,y:(e.clientY-OY)/SCALE});
 const PARTIDA={x:540,y:1560};
 cv.addEventListener('pointerdown',e=>{audio();const p=pt(e),j=scene==='jogo',ban=j&&F.g==='banho';
  if(!ban&&pid!==null&&S.drag&&t-lastMove<1.5&&!(dist(p,HOME)<130))return;lastMove=t;rings.push({x:p.x,y:p.y,t0:t});tone(520,.09,.04,0,'sine');
- if(scene==='start'){if(dist(p,PARTIDA)<300)go('map',{inicio:1});else carinho(p);return;}
+ if(scene==='start'){if(painel){painelToque(p);return;}if(temPainel()&&dist(p,AJUSTE)<120){painel=true;pop(600);return;}if(dist(p,PARTIDA)<300)go('map',{inicio:1});else carinho(p);return;}
  if(scene==='map'){if(t-enterT>.25)mapDown(p);return;}
  if(dist(p,HOME)<130){pop(400);go('map',scene==='fim'?{}:{});return;}
  if(scene==='fim'){carinho(p);return;}
@@ -545,7 +559,7 @@ function draw(){const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,
  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);}
  SCALE=Math.min(W/1080,H/2340);OX=(W-1080*SCALE)/2;OY=(H-2340*SCALE)/2;g.setTransform(d,0,0,d,0,0);fundo(W,H);g.translate(OX,OY);g.scale(SCALE,SCALE);
  const casinha=()=>{spr('placa',HOME.x,HOME.y,200);spr('casa',HOME.x,HOME.y-4,132);};
- if(scene==='start'){piquenique(true);shadow(540,1200,230);cap(540,850,'idle',560);const q=1+Math.sin(t*3)*.04;spr('placa',PARTIDA.x,PARTIDA.y,430*q);spr('play',PARTIDA.x+22,PARTIDA.y,190*q);}
+ if(scene==='start'){piquenique(true);shadow(540,1200,230);cap(540,850,'idle',560);const q=1+Math.sin(t*3)*.04;spr('placa',PARTIDA.x,PARTIDA.y,430*q);spr('play',PARTIDA.x+22,PARTIDA.y,190*q);if(temPainel())engrenagem();if(painel)painelDraw();}
  else if(scene==='map')mapDraw();
  else if(scene==='fim'){fimDraw();casinha();}
  else if(scene==='loja'){loja.draw();casinha();}
