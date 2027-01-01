@@ -391,7 +391,7 @@ const SC={bicho,dar,contar,balao,memo,sombra,feira,separa,puzzle,padrao,quant,in
 const MUNDOS=['bg','bg_fazenda','bg_lago','bg_praia','bg_noite'];
 const FASES=[
  /* piquenique: conhecer cada brincadeira */
- {g:'bicho',op:2,r:3},{g:'dar',r:4},{g:'sombra',r:[['pato','vaca'],['sapo','porco']]},{g:'balao',op:2,r:3},{g:'puzzle',r:[['pato',1,2],['sapo',2,1]]},
+ {g:'bicho',op:2,r:3,ve:1},{g:'dar',r:4},{g:'sombra',r:[['pato','vaca'],['sapo','porco']]},{g:'balao',op:2,r:3},{g:'puzzle',r:[['pato',1,2],['sapo',2,1]]},
  {g:'contar',r:[1,2],maca:4,outra:0},{g:'tam',n:2,r:[['maca'],['pato']]},{g:'banho'},{g:'memo',k:['pato','sapo']},{g:'intruso',op:4,mostra:1,r:[['maca','banana'],['balao_azul','balao_vermelho'],['vaca','pato']]},
  /* fazenda: cai, sai da terra, cresce, esconde-se */
  {g:'cesto',n:5},{g:'toca',r:4},{g:'horta'},{g:'copos',n:2,troca:[0,1,1]},{g:'feira',r:3},
