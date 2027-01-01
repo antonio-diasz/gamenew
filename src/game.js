@@ -326,7 +326,7 @@ const trilha={
   const z=c[c.length-1];if(F.meta==='lama')spr('lama',z.x,z.y+30,360);else if(F.meta==='lago'){oval(z.x,z.y+50,205,105,'#c9bfa8');oval(z.x,z.y+46,185,90,'#5bb9ea');oval(z.x-40,z.y+25,70,16,'rgba(255,255,255,.4)');}else fit(F.meta,z.x,z.y-30,330);
   for(const f of S.fl){const q=c[f.i],e=f.ok?Math.min(1,(t-f.ok)/.5):0;if(e<1){g.globalAlpha=1-e;fit(F.f,q.x,q.y-e*120,130*(1+e*.4),Math.sin(t*2+f.i)*.06);g.globalAlpha=1;}}
   const a=c[S.s],d=S.drag?14:7;S.vis.x+=(a.x-S.vis.x)*f_(d);S.vis.y+=(a.y-S.vis.y)*f_(d);const v=S.vis,b=S.drag?Math.abs(Math.sin(t*11))*14:0,mov=a.x-v.x;S.lado=Math.abs(mov)>3?Math.sign(mov):S.lado||1;shadow(v.x,v.y+75,90);if(!S.drag&&!S.chegou)oval(v.x,v.y,140+Math.sin(t*4)*6,140+Math.sin(t*4)*6,'rgba(255,236,120,.5)');
-  if(F.k==='carro')carro(v.x,v.y-20-b*.4,S.lado,.95);else fit(F.k,v.x,v.y-30-b-(S.chegou?Math.abs(Math.sin((t-S.chegou)*6))*50:0),245);
+  if(F.k==='carro')carro(v.x,v.y-20-b*.4,S.lado,.95);else fit(F.k,v.x,v.y-30+(S.chegou&&F.meta==='casa'?140:0)-b-(S.chegou?Math.abs(Math.sin((t-S.chegou)*6))*50:0),245);
   for(let i=0;i<F.n;i++){const x=540+(i-(F.n-1)/2)*105;oval(x,190,46,46,'#fff8e7');g.globalAlpha=i<S.pegos?1:.25;fit(F.f,x,190,70);g.globalAlpha=1;}}};
 /* banho: a lama fica no corpo e sai onde o dedo passa; depois chuveiro e toalha */
 const SPONGE={x:540,y:1800};
