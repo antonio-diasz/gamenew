@@ -1,5 +1,5 @@
 # Teste de segurança local: só abre o index.html deste repositório, sem tocar em nenhum site.
-# Uso: python3 tools/seguranca.py [outro.html]
+# Uso: python3 tools/seguranca.py [outro.html] [centenas de partidas de fuzz]
 import asyncio,http.server,json,pathlib,sys,threading
 from playwright.async_api import async_playwright
 ARQ=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else pathlib.Path(__file__).resolve().parent.parent/'index.html').read_bytes()
@@ -15,6 +15,9 @@ class Srv(http.server.BaseHTTPRequestHandler):
         self.end_headers();self.wfile.write(c or b'')
     def log_message(self,*a): pass
 T50=list(range(50))
+FUZZ=(pathlib.Path(__file__).resolve().parent/'fuzz.js').read_text()
+RODADAS=int(sys.argv[2]) if len(sys.argv)>2 else 3
+OFICIAL='https://antonio-diasz.github.io/gamenew/'
 # (nome, texto guardado, estrelas esperadas, itens esperados)
 SAVES=[('lixo','lixo{',0,[]),('nulo','null',0,[]),('numero','7',0,[]),('f texto','{"f":"x"}',0,[]),
  ('fases fora do limite',json.dumps(dict(f=[0,1,1,-1,99,1.5,'2',None])),2,[]),
@@ -77,6 +80,44 @@ async def main():
     await pg.evaluate("q.style.width=q.style.height='0'");await pg.wait_for_timeout(300);a=await q.evaluate("t")
     await pg.evaluate("q.style.width='390px';q.style.height='800px'");await pg.wait_for_timeout(300)
     ver('moldura isolada com CSP própria',not pg.erros and await q.evaluate("t")>a and await q.evaluate("img.apple.width>0"),pg.erros[:3])
+    # fuzz: toques de três dedos, girar, minimizar, sair a meio; depois cada fase tem de poder ser acabada
+    pg=await nova("delete window.AudioContext;delete window.webkitAudioContext");await pg.goto(base);await pg.wait_for_timeout(900);await pg.evaluate(FUZZ);ruim=[]
+    for s in range(RODADAS): ruim+=await pg.evaluate(f"FUZZ({s*7919+1},100,150)")
+    ver(f'fuzz: {RODADAS*100} partidas sem travar nem perder progresso',not ruim,ruim[:2])
+    # recarregar logo depois de ganhar e logo depois de comprar
+    pg=await nova();await pg.goto(base);await pg.wait_for_timeout(600)
+    await pg.evaluate("go('jogo',0);win();0");await pg.reload();await pg.wait_for_timeout(500);a=await pg.evaluate("SAVE.f.length")
+    await pg.evaluate("compra('laco');0");await pg.reload();await pg.wait_for_timeout(500)
+    ver('recarregar a meio não perde estrela nem compra',a==1 and await pg.evaluate("SAVE.itens.join()==='laco'&&saldo()===0"),a)
+    # duas abas: a mais velha não pode apagar o que a outra ganhou
+    p2=await pg.context.new_page();await p2.goto(base);await p2.wait_for_timeout(500)
+    await pg.evaluate("for(const n of[1,2,3]){go('jogo',n);win();}0");await pg.wait_for_timeout(300)
+    await p2.evaluate("go('loja');compra('bone');0");await p2.wait_for_timeout(1500)
+    d=[await q.evaluate("[SAVE.f.length,SAVE.itens.join(),localStorage.getItem(CHAVE)===JSON.stringify(SAVE)]") for q in (pg,p2)]
+    # a outra aba grava por cima com menos estrelas: a que tem mais repõe
+    await p2.evaluate("localStorage.setItem(CHAVE,JSON.stringify({f:[0],itens:[],uso:[]}));0");await pg.wait_for_timeout(1500);d.append(await pg.evaluate("JSON.parse(localStorage.getItem(CHAVE)).f.length"))
+    ver('duas abas abertas não perdem progresso',d==[[4,'laco,bone',True]]*2+[4],d)
+    # placa de vídeo perdida: a Cacá passa a figura parada e o jogo segue
+    await pg.evaluate("()=>{const o=HTMLCanvasElement.prototype.getContext;let gl;HTMLCanvasElement.prototype.getContext=function(...a){const c=o.apply(this,a);if(a[0]==='webgl')gl=c;return c;};VIVA=null;viva();HTMLCanvasElement.prototype.getContext=o;if(gl)gl.getExtension('WEBGL_lose_context').loseContext();go('map',{});}")
+    await pg.wait_for_timeout(500);a=await pg.evaluate("t");await pg.wait_for_timeout(200);ver('perda da placa de vídeo',await pg.evaluate("t")>a and await pg.evaluate("note.hidden") and not pg.erros,pg.erros[:2])
+    # página oficial imitada aqui dentro: nenhum pedido chega ao GitHub
+    async def oficial(moldura):
+      c=await b.new_context(viewport={'width':390,'height':844});pg=await c.new_page();pg.erros=[];pg.on('pageerror',lambda e:pg.erros.append(str(e)))
+      async def porta(r):
+        u=r.request.url
+        if u==OFICIAL: await r.fulfill(body=ARQ,content_type='text/html; charset=utf-8')
+        elif u=='https://outro.exemplo/': await r.fulfill(body=f'<body><iframe {moldura} src="{OFICIAL}" style="width:390px;height:800px">',content_type='text/html')
+        else: await r.abort()
+      await c.route('**/*',porta);await pg.goto('https://outro.exemplo/' if moldura is not None else OFICIAL);await pg.wait_for_timeout(1200);return pg
+    pg=await oficial(None);a=await pg.evaluate("t")
+    await pg.evaluate("()=>{const s=document.createElement('script');s.textContent='window.XSS=1';document.body.append(s);document.body.insertAdjacentHTML('beforeend','<img src=x onerror=\"window.XSS=1\">')}");await pg.mouse.click(195,563);await pg.wait_for_timeout(500)
+    ver('página oficial: jogo anda e script injetado não corre',await pg.evaluate("t")>a and await pg.evaluate("scene==='map'&&!window.XSS&&note.hidden") and not pg.erros,pg.erros[:2])
+    pg=await oficial('');q=pg.frames[1];ver('página oficial em moldura alheia não abre o jogo',await q.evaluate("t===0&&!note.hidden&&cv.style.display==='none'"))
+    await q.evaluate("note.onclick&&note.onclick();0")
+    try: await pg.wait_for_url(OFICIAL,timeout=20000);await pg.wait_for_timeout(1500)
+    except Exception: pass
+    ver('o aviso da moldura leva à página oficial',pg.url==OFICIAL and await pg.evaluate("t>0"),pg.url)
+    pg=await oficial('sandbox="allow-scripts"');ver('moldura alheia isolada também não abre',await pg.frames[1].evaluate("t===0&&!note.hidden"))
     await b.close()
   print('falhas:',falhou or 'nenhuma');sys.exit(bool(falhou))
 asyncio.run(main())
