@@ -32,6 +32,7 @@ Quando uma brincadeira volta no mesmo mapa, a regra muda: primeiro é só fazer,
 - Bichos e frutas sem voz: o erro já tem som, e a mão aparece em 4 a 9 s (antes 18 s).
 - A casinha volta ao mapa onde a criança estava, também a partir da loja.
 - Save editado à mão com `itens` ou `uso` que não são lista já não zera as estrelas (pedido na revisão do PR #13); o caso está em `tools/seguranca.py`.
+- Acertos da pedagoga: lanterna com cartão (46) tem 3 bichos e mostra o certo depois de dois erros; sorvete (38), música (43 e 49) e baldes (18) ficaram mais curtos.
 - O ícone do banho do porco mostra o porco, e a melodia do padrão repete em todas as rondas. Nenhuma fase usa estas duas agora.
 
 **Falta antes de juntar:** aprovação do design, da pedagoga e do revisor, e um teste no iPhone com uma criança.

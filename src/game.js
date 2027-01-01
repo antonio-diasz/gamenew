@@ -393,16 +393,16 @@ const FASES=[
  {g:'contar',r:[1,2],maca:4,outra:0},{g:'tam',n:2,r:[['maca'],['pato']]},{g:'banho'},{g:'memo',k:['pato','sapo']},{g:'intruso',op:4,mostra:1,r:[['maca','banana'],['balao_azul','balao_vermelho'],['vaca','pato']]},
  /* fazenda: cai, sai da terra, cresce, esconde-se */
  {g:'cesto',n:5},{g:'toca',r:4},{g:'horta'},{g:'copos',n:2,troca:[0,1,1]},{g:'feira',r:3},
- {g:'cesto',n:4,dois:1},{g:'toca',r:4,escolhe:1},{g:'copos',n:3,troca:[1,1,2]},{g:'separa',cestos:[{q:'m',rot:'maca'},{q:'b',rot:'banana'}],rotulo:1,it:['maca','banana','maca','banana','maca','banana'].map(k=>({k,q:k[0]}))},{g:'horta',colhe:1},
+ {g:'cesto',n:4,dois:1},{g:'toca',r:4,escolhe:1},{g:'copos',n:3,troca:[0,1,1]},{g:'separa',cestos:[{q:'m',rot:'maca'},{q:'b',rot:'banana'}],rotulo:1,it:['maca','banana','maca','banana','maca','banana'].map(k=>({k,q:k[0]}))},{g:'horta',colhe:1},
  /* lago: tudo na agua, e a janela com chuva */
  {g:'pesca',r:5},{g:'pulo',r:2},{g:'vidro',r:3},{g:'patinhos'},{g:'trilha',p:1,k:'pato',meta:'lago',f:'peixe',n:4},
  {g:'pesca',r:4,cor:1},{g:'pulo',r:2,escolhe:1},{g:'vidro',r:2,janelas:3},{g:'quant',max:3,op:3,r:3,k:['peixe','borboleta','joaninha']},{g:'patinhos',escondidos:1},
  /* praia: fundo do mar, areia e vento */
  {g:'bolhas'},{g:'cava'},{g:'sorvete',sab:2,n:[1,2,2]},{g:'barco',ilhas:1},{g:'bola',r:5},
- {g:'sopra'},{g:'castelo'},{g:'sorvete',sab:3,n:[2,3,3]},{g:'cava',acha:['estrela','concha','bola']},{g:'barco',ilhas:2},
+ {g:'sopra'},{g:'castelo'},{g:'sorvete',sab:3,n:[1,2,2]},{g:'cava',acha:['estrela','concha','bola']},{g:'barco',ilhas:2},
  /* noite: procurar com luz e acalmar ate dormir */
- {g:'lanterna'},{g:'liga',des:['barraca','pipa']},{g:'musica',n:[1,2,2]},{g:'embala',r:2},{g:'trilha',p:2,k:'vaca',meta:'casa',f:'estrela',n:4},
- {g:'lanterna',cartao:1},{g:'liga',des:['casa','estrela']},{g:'luzes'},{g:'musica',n:[2,2,3]},{g:'embala',r:3,luz:1}];
+ {g:'lanterna'},{g:'liga',des:['barraca','pipa']},{g:'musica',n:[1,1,2]},{g:'embala',r:2},{g:'trilha',p:2,k:'vaca',meta:'casa',f:'estrela',n:4},
+ {g:'lanterna',cartao:1},{g:'liga',des:['casa','estrela']},{g:'luzes'},{g:'musica',n:[1,2,2]},{g:'embala',r:3,luz:1}];
 /* ---- cada mapa tem o seu elenco: o primeiro (fases 1 a 10) fica como esta ---- */
 const ELENCO=[null,
  {b:['cachorro','gato','coelho','urso'],f:['laranja','uva','morango']},
