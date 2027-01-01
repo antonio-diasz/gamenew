@@ -7,7 +7,7 @@ for n in ['bg','caca_idle','caca_happy','caca_oops','apple','basket']:
     if n=='bg': im.convert('RGB').save(b,'JPEG',quality=85); mt='jpeg'
     else: im.save(b,'WEBP',quality=88); mt='webp'
     art[n]=f'data:image/{mt};base64,'+base64.b64encode(b.getvalue()).decode()
-for n in ['vaca','sapo','pato','porco','shower','toothbrush','banana','sponge','lama','balao_azul','balao_vermelho','balao_amarelo','bolha','carro','casa','estrela','placa','fala','pedra','mao','bacia','espuma','play']+(['toalha'] if os.path.exists('art/toalha.png') else []):
+for n in ['vaca','sapo','pato','porco','shower','toothbrush','banana','sponge','lama','balao_azul','balao_vermelho','balao_amarelo','bolha','coelho','gato','urso','panda','carro','casa','estrela','placa','fala','pedra','mao','bacia','espuma','play']+(['toalha'] if os.path.exists('art/toalha.png') else []):
     im=Image.open(f'art/{n}.png').convert('RGBA'); im=im.crop(im.getbbox()); b=io.BytesIO(); im.save(b,'WEBP',quality=90)
     art[n]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 b=io.BytesIO(); Image.open('art/estrategia_bg_calmo.jpg').convert('RGB').save(b,'JPEG',quality=85); art['bg_calmo']='data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
