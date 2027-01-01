@@ -42,3 +42,8 @@ Marcas: [E] fonte lida, [J] julgamento meu. Nada disto foi testado com criança.
 - **Por quê:** [E] em [133 apps usados por crianças de 3 a 5 anos](https://pmc.ncbi.nlm.nih.gov/articles/PMC9206186/), 45% tinham iscas para jogar mais (categoria que inclui prêmios e fichas) e 25%, pressão vinda de personagem.
 - **Referências:** [E, páginas de loja; não joguei] [Toca Boca Jr Classics](https://apps.apple.com/app/toca-boca-jr-classics/id6741918757) (4 a 10 anos) tem fantasias e criação de personagem, sem compra interna nem limite de tempo. [Sago Mini World](https://apps.apple.com/us/app/id874425722) (2 a 6) tem criador de personagem, mas cobra assinatura. Nas duas descrições não achei loja com moeda: ela é escolha do pai.
 - **Ressalva:** `estrategia.md` (seção 5) desaconselhava moedas. As regras acima reduzem o risco, não o zeram. Sinal de alerta: ele pedir a estrela e perder a graça na brincadeira; aí, liberar tudo de graça.
+
+## Atualização (01/01/2027)
+- Tocar num item que ainda não é dela só experimenta. A compra pede o toque no visto verde (ativo 1 s depois, contra toque duplo). A seta laranja volta sem gastar.
+- Nova prateleira de bonecos (coelho e gato 2 estrelas, urso e panda 3). O boneco escolhido passeia no lugar da Cacá; no banho continua a Cacá.
+- Setas de navegação têm desenho próprio e não parecem o botão de jogar.
