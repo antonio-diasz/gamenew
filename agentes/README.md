@@ -12,3 +12,4 @@ Papéis da equipe que trabalha no jogo. Cada arquivo descreve um.
 - [Jurídico](juridico.md): Cuida de direitos de uso de arte, voz e nome.
 - [Desenvolvedor](desenvolvedor.md): Cuida do código e do controle de versões.
 - [Revisor](revisor.md): Última barreira antes de publicar.
+- [Segurança](seguranca.md): Testa o jogo contra ataques e protege o repositório.

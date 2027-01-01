@@ -1,11 +1,14 @@
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h);return this;};
 const cv=document.getElementById('c'),g=cv.getContext('2d'),note=document.getElementById('err');
-onerror=m=>{note.hidden=false;note.textContent='Erro: '+m};
+/* erro: a crianca nunca ve texto tecnico; o detalhe fica na consola */
+let rodou=false;
+const aviso=()=>{note.textContent='O jogo parou. Toque aqui para recomeçar.';note.hidden=false;note.onclick=()=>location.reload();};
+onerror=()=>{if(!rodou)aviso();};
 const img={};for(const k in ART){img[k]=new Image();img[k].src=ART[k];}
 /* ---- som ---- */
 let ac,buf={},src=null,queue=[],beat=0,nextT=0;
-function audio(){if(navigator.audioSession)navigator.audioSession.type='playback';if(ac){if(ac.state!=='running')ac.resume().catch(()=>{});return;}ac=new (window.AudioContext||window.webkitAudioContext)();
- for(const k in VOICE){const b=atob(VOICE[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);ac.decodeAudioData(u.buffer,d=>buf[k]=d);}
+function audio(){if(navigator.audioSession)navigator.audioSession.type='playback';if(ac){if(ac.state!=='running')ac.resume().catch(()=>{});return;}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();
+ for(const k in VOICE){const b=atob(VOICE[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const q=ac.decodeAudioData(u.buffer,d=>buf[k]=d,()=>{});if(q)q.catch(()=>{});}
 }
 function tone(f,dur,vol,when,type){if(!ac)return;const w=when||ac.currentTime,o=ac.createOscillator(),a=ac.createGain();o.type=type||'triangle';o.frequency.value=f;
  a.gain.setValueAtTime(0,w);a.gain.linearRampToValueAtTime(vol,w+.02);a.gain.exponentialRampToValueAtTime(.001,w+dur);o.connect(a).connect(ac.destination);o.start(w);o.stop(w+dur+.05);}
@@ -70,10 +73,10 @@ const LOJA=[
  {id:'flor',p:4,e:2,g:'vaca',k:'florcabeca'},{id:'chapeu',p:4,e:2,g:'pato',k:'chapeu_pato'},{id:'gravata',p:4,e:2,g:'sapo',k:'gravata'},{id:'lencop',p:4,e:2,g:'porco',k:'lenco_porco'},
  /* bonecos: quem estiver escolhido passeia no lugar da Caca */
  {id:'coelho',p:5,e:2,g:'boneco',k:'coelho'},{id:'gato',p:5,e:2,g:'boneco',k:'gato'},{id:'urso',p:5,e:3,g:'boneco',k:'urso'},{id:'panda',p:5,e:3,g:'boneco',k:'panda'}];
-const ITEM=Object.fromEntries(LOJA.map(i=>[i.id,i]));
+const ITEM=Object.assign(Object.create(null),Object.fromEntries(LOJA.map(i=>[i.id,i])));/* sem prototipo: 'constructor' nao e item */
 (()=>{try{const s=JSON.parse(localStorage.getItem(CHAVE)||'null');if(!s)return;
  const n=new Set((s.f||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<50));let ok=[];for(let i=0;i<50&&n.has(i);i++)ok.push(i);SAVE.f=ok;
- let e=ok.length;SAVE.itens=[...new Set(s.itens||[])].filter(i=>ITEM[i]&&(e-=ITEM[i].e)>=0);const gs={};SAVE.uso=[...new Set(s.uso||[])].filter(i=>SAVE.itens.includes(i)&&!gs[ITEM[i].g]&&(gs[ITEM[i].g]=1));}catch(_){}})();
+ let e=ok.length;SAVE.itens=[...new Set(s.itens||[])].filter(i=>typeof i==='string'&&ITEM[i]&&(e-=ITEM[i].e)>=0);const gs={};SAVE.uso=[...new Set(s.uso||[])].filter(i=>SAVE.itens.includes(i)&&!gs[ITEM[i].g]&&(gs[ITEM[i].g]=1));}catch(_){}})();
 function guarda(){try{localStorage.setItem(CHAVE,JSON.stringify(SAVE));}catch(_){}}
 /* PROVA: item que a crianca esta experimentando e ainda NAO comprou */
 let PROVA=null;
@@ -589,4 +592,7 @@ function draw(){const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,
 /* marca d'agua: assinatura do autor, por cima de todas as telas */
 function marca(){g.save();g.globalAlpha=.6;g.textAlign='center';g.font='bold 34px ui-rounded,system-ui,sans-serif';g.lineWidth=7;g.lineJoin='round';g.strokeStyle='rgba(60,35,15,.7)';g.strokeText('© Antonio Dias',540,2305);g.fillStyle='#fff';g.fillText('© Antonio Dias',540,2305);g.restore();}
 let last=performance.now();
-(function loop(now){dt=Math.min(.05,Math.max(0,((now||last)-last)/1000));t+=dt;last=now||last;pump();anima();draw();requestAnimationFrame(loop);})();
+/* um quadro que falha nao para o jogo: volta ao mapa com as estrelas guardadas; se insistir, avisa e para */
+let quedas=0;
+function socorro(e){console.error(e);quedas++;cv.width=cv.width;if(quedas>3){aviso();return;}if(quedas>1)VIVA=false;try{go(quedas>1?'start':'map',{});}catch(_){scene='start';}}
+(function loop(now){dt=Math.min(.05,Math.max(0,((now||last)-last)/1000));t+=dt;last=now||last;try{pump();anima();draw();rodou=true;quedas=Math.max(0,quedas-dt*.2);}catch(e){socorro(e);}if(quedas<=3)requestAnimationFrame(loop);})();
