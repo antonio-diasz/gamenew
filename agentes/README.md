@@ -1,5 +1,14 @@
 # Agentes
 
+## Regra do dono (1 de janeiro de 2027)
+
+**Nada se faz sem passar pelos agentes e sem a aprovação deles.** Isto vale para qualquer mudança no jogo, no código, na arte ou na publicação.
+
+1. Antes de começar: os eixos envolvidos analisam o pedido e aprovam o plano.
+2. Antes de publicar: o especialista em jogos, o design e o revisor aprovam o resultado (a pedagoga também, quando mexe nas brincadeiras).
+3. O coordenador distribui e junta as respostas; não faz o trabalho sozinho.
+4. Sem aprovação registada no pull request, não se publica.
+
 Papéis da equipe que trabalha no jogo. Cada arquivo descreve um.
 
 - [Diretor](diretor.md): Define o rumo e dá a palavra final sobre qualidade.
