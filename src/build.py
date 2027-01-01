@@ -19,12 +19,17 @@ for n in N5:
     art[n]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 for n in ['fazenda','lago','praia','noite']:
     b=io.BytesIO(); Image.open(f'art/bg_{n}.png').convert('RGB').save(b,'JPEG',quality=84); art['bg_'+n]='data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
-voice={os.path.basename(f)[:-4]:base64.b64encode(open(f,'rb').read()).decode() for f in glob.glob('audio/*.mp3')}
+le=lambda d:{os.path.basename(f)[:-4]:base64.b64encode(open(f,'rb').read()).decode() for f in glob.glob(d+'/*.mp3')}
+voice={'pt':le('audio')}
+# um idioma so aparece no painel quando tem todas as falas; os sons de bicho sao os mesmos
+for l in ('en','es'):
+    v=le('audio/'+l)
+    if all(k in v for k in voice['pt'] if not k.startswith('som_')): voice[l]=v
 html='''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>O passeio da Cacá</title>
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#8fd16a}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#err{position:fixed;left:0;right:0;bottom:0;padding:12px;background:#fff;color:#b00;font:14px sans-serif}</style></head>
 <body><canvas id="c"></canvas><div id="err" hidden></div>
-<script>const ART='''+json.dumps(art)+''';const VOICE='''+json.dumps(voice)+''';</script>
+<script>const ART='''+json.dumps(art)+''';const VOZES='''+json.dumps(voice)+''';</script>
 <script>
 '''+open('src/caca_viva.js').read()+open('src/game.js').read()+'</script></body></html>\n'
-open('index.html','w').write(html); print(len(html), len(voice))
+open('index.html','w').write(html); print(len(html), {l:len(v) for l,v in voice.items()})
