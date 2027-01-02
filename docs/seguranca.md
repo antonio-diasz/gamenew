@@ -37,6 +37,11 @@ Sem problema: recarregar logo depois de ganhar ou de comprar, perder a placa de 
 
 A proteção contra molduras e contra scripts novos só liga em endereços `github.io`, para não mexer no artefato. Se o jogo mudar de endereço, é preciso atualizar `OFICIAL` em `src/game.js`.
 
+## Aba das letras
+
+- Guarda só os códigos das lições feitas, em `passeio-caca-letras-1`; código que não existe é ignorado.
+- A CSP não mudou e o jogo continua sem pedidos à rede. A voz é a do aparelho: o jogo escolhe primeiro as vozes em português do Brasil instaladas nele. Se só houver uma voz em linha (caso de alguns Chrome de computador), o navegador envia ao fornecedor dela a frase da lição, que não tem dados da criança. Com as falas gravadas em MP3 isso deixa de acontecer.
+
 ## O que o dono deve fazer no GitHub
 
 1. **Settings → Rules → Rulesets:** criar uma regra para `main` e `gh-pages` com "Restrict deletions" e "Block force pushes". Em `main`, também "Require a pull request before merging".
