@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 RAIZ=pathlib.Path(__file__).resolve().parent.parent;PAGINA=(RAIZ/'index.html').as_uri()
 # voz de mentira, movida pelo relógio do jogo. modo: nenhuma | boa | surda (nunca arranca) | semfim (nunca avisa o fim) | erro
 VOZ="""(modo=>{window.requestAnimationFrame=()=>1;window.DITAS=[];window.PENDENTE=null;if(modo==='nenhuma'){Object.defineProperty(window,'speechSynthesis',{value:undefined});return;}
- window.SpeechSynthesisUtterance=function(s){this.text=s;};const S={speaking:false,pending:false,paused:false,resume(){},getVoices:()=>[{lang:'en-US',name:'Samantha'},{lang:'pt_BR',name:'Eddy'},{lang:'pt-BR',name:'Luciana'}],
+ window.SpeechSynthesisUtterance=function(s){this.text=s;};const S={get speaking(){return !!PENDENTE},pending:false,paused:false,resume(){},getVoices:()=>[{lang:'en-US',name:'Samantha'},{lang:'pt_BR',name:'Eddy'},{lang:'pt-BR',name:'Luciana'}],
   cancel(){const u=PENDENTE;PENDENTE=null;if(u&&u.onerror)u.onerror({error:'interrupted'});},
   speak(u){if(!u.text.trim())return;if(modo!=='surda')DITAS.push({s:u.text,l:u.lang,n:u.voice&&u.voice.name,p:scene==='licao'&&S_()});if(modo==='erro'){u.onerror({error:'synthesis-failed'});return;}PENDENTE=u;if(modo!=='surda')u.onstart();u.ate=T_()+.5+u.text.length*.06;}};
  Object.defineProperty(window,'speechSynthesis',{value:S});window.VOZANDA=()=>{const u=PENDENTE;if(u&&modo==='boa'&&T_()>u.ate){PENDENTE=null;u.onend();}};})"""
@@ -53,9 +53,9 @@ async def main():
     ver('43 lições e uma chave por fala',len(ids)==43 and not F['mal'],F['mal'][:3])
     n=await pg.evaluate("LICOES.flatMap(l=>[...Array(40)].flatMap(()=>{const P=passosDe(l),mal=[];if(P.length<3&&l.receita!=='x')mal.push(l.id+' tem '+P.length);if(P.length>6)mal.push(l.id+' tem '+P.length);for(const p of P){if(p.ops&&(p.ops.length<2||p.ops.length>3||p.ops.filter(o=>igual(o,p.certa)).length!==1||new Set(p.ops.map(o=>o.v)).size!==p.ops.length))mal.push(l.id+' opções');if(p.tipo==='montar'&&p.p.length+(p.intrusa?1:0)>4)mal.push(l.id+' peças');if(l.u>5&&p.tipo==='montar'&&p.p.length<4&&!p.intrusa)mal.push(l.id+' sem intrusa');}return mal;}))")
     ver('passos e opções dentro dos limites',not n,sorted(set(n)))
-    # primeiro a trilha: fechadas não abrem, a primeira de cada unidade abre
-    r=await pg.evaluate("()=>{const r=[];go('letras',{u:3});quadro_(10);clica_(NOL[1].x,NOL[1].y);quadro_(12);r.push(scene);clica_(NOL[0].x,NOL[0].y);quadro_(12);r.push(scene+S.l.id);clica_(HOME.x,HOME.y);quadro_(8);r.push(scene+S.u);clica_(405,182);quadro_(8);r.push(scene);clica_(635,182);quadro_(8);r.push(scene+S.u);return r;}")
-    ver('trilha, casinha e abas',r==['letras','licao4.1','letras3','map','letras3'],r)
+    # primeiro a trilha: as letras abrem por qualquer ordem, as palavras só depois da lição anterior
+    r=await pg.evaluate("()=>{const r=[];go('letras',{u:3});quadro_(10);clica_(NOL[2].x,NOL[2].y);quadro_(12);r.push(scene+S.L.map(l=>+licaoAberta(l)).join(''));clica_(NOL[0].x,NOL[0].y);quadro_(12);r.push(scene+S.l.id);clica_(HOME.x,HOME.y);quadro_(8);r.push(scene+S.u);clica_(405,182);quadro_(8);r.push(scene);clica_(635,182);quadro_(8);r.push(scene+S.u);return r;}")
+    ver('trilha, casinha e abas',r==['letras110','licao4.1','letras3','map','letras3'],r)
     for voz,modos in (('nenhuma',('toque','erra','acaso')),('boa',('dica','erra','acaso')),('surda',('dica',)),('semfim',('dica',)),('erro',('dica',))):
       for k,modo in enumerate(modos):
         pg=await abre(voz,11+k);ruim=[];seg=[]
