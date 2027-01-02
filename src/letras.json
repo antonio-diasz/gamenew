@@ -116,9 +116,9 @@
   {"id": "1.5", "titulo": "Jardim", "receita": "figuras", "itens": ["flor", "borboleta", "joaninha", "estrela"]}
  ]},
  {"nome": "Pedacinhos", "dica": "Batam uma palma para cada pedacinho do seu nome.", "licoes": [
-  {"id": "2.1", "titulo": "Dois pedaços", "receita": "pedacinhos", "itens": ["pato", "gato", "bola"]},
-  {"id": "2.2", "titulo": "Mais dois", "receita": "pedacinhos", "itens": ["vaca", "sapo", "casa"]},
-  {"id": "2.3", "titulo": "Três e quatro", "receita": "pedacinhos", "itens": ["banana", "coelho", "morango", "borboleta"]},
+  {"id": "2.1", "titulo": "Quantos pedaços", "receita": "pedacinhos", "itens": ["pato", "banana", "gato"]},
+  {"id": "2.2", "titulo": "Dois ou três", "receita": "pedacinhos", "itens": ["vaca", "coelho", "sapo"]},
+  {"id": "2.3", "titulo": "Até quatro", "receita": "pedacinhos", "itens": ["bola", "morango", "casa", "borboleta"]},
   {"id": "2.4", "titulo": "Rimas", "receita": "som", "itens": [{"pergunta": "rima", "de": "pato", "certa": "gato", "contra": "bola"}, {"pergunta": "rima", "de": "vaca", "certa": "barraca", "contra": "porco"}, {"pergunta": "rima", "de": "gato", "certa": "prato", "contra": "flor"}]},
   {"id": "2.5", "titulo": "Começo igual", "receita": "som", "itens": [{"pergunta": "comeco", "de": "bola", "certa": "bone", "contra": "vaca"}, {"pergunta": "comeco", "de": "casa", "certa": "carro", "contra": "pato"}, {"pergunta": "comeco", "de": "banana", "certa": "balao", "contra": "gato"}]}
  ]},

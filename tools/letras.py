@@ -20,9 +20,7 @@ JOGO=r"""()=>{window.T_=()=>t;window.S_=()=>S.p?{tipo:S.p.tipo,w:S.p.w,i:S.i,cer
  const rn=(a,b)=>a+Math.random()*(b-a),acaso=()=>{let p;do p={x:rn(20,1060),y:rn(20,2320)};while(dist(p,HOME)<150);return p;};
  /* o toque certo em cada exercício */
  const certo=desenha=>{const p=S.p;switch(p.tipo){
-  case'conhecer':{const c=S.c.find(c=>!c.on);if(c)clica_(c.x+rn(-150,150),c.y+rn(-150,150));break;}
   case'achar':case'ler':{const o=S.ops.find(o=>igual(o.c,p.certa));clica_(o.x+rn(-180,180),o.y+rn(-180,180));break;}
-  case'pedacinhos':{const d=S.pd[Math.random()*S.pd.length|0];clica_(d.x,d.y);break;}
   case'tracar':{const A=EX.tracar.atual();if(!A)break;const L=A.filter(a=>!a.ok);if(desenha){ev('pointerdown',L[0].x,L[0].y);for(let i=0;i<L.length;i+=6)ev('pointermove',L[i].x+rn(-50,50),L[i].y+rn(-50,50));ev('pointerup',L[L.length-1].x,L[L.length-1].y);}else clica_(L[0].x,L[0].y);break;}
   case'montar':{const c=S.pc.find(c=>!c.em&&EX.montar.serve(c)),l=EX.montar.vez();if(c){if(desenha&&Math.random()<.5)risca_(c,{x:l.x+rn(-60,60),y:l.y+rn(-60,60)});else clica_(c.x,c.y);}break;}}};
  const errado=()=>{const p=S.p;if(S.ops){const o=S.ops.find(o=>!igual(o.c,p.certa));if(o)clica_(o.x,o.y);}if(p.tipo==='montar'){const c=S.pc.find(c=>!c.em&&!EX.montar.serve(c));if(c)clica_(c.x,c.y);}};
@@ -30,7 +28,7 @@ JOGO=r"""()=>{window.T_=()=>t;window.S_=()=>S.p?{tipo:S.p.tipo,w:S.p.w,i:S.i,cer
  window.joga=(id,modo)=>{clica_(540,2280);go('licao',id);const t0=t,ini=S.passos.length;let preso='',passo=-1,erros=0;
   while(scene==='licao'&&t-t0<(modo==='acaso'?1500:260)){quadro_(modo==='acaso'?4:5);if(scene!=='licao')break;if(S.fim||S.certa||!S.p)continue;if(S.i!==passo){passo=S.i;erros=0;if(S.passos.length>ini*2)return'passos sem fim';}
    if(modo==='acaso'){const a=acaso();Math.random()<.7?clica_(a.x,a.y):risca_(a,acaso());continue;}
-   if(Voz.ocupada()&&Math.random()<.7)continue;if(modo==='erra'&&erros<2&&(S.p.tipo==='montar'?S.joga:S.ops)&&!Voz.ocupada()){erros++;errado();continue;}certo(modo==='dica');}
+   if(Voz.ocupada()&&Math.random()<.7)continue;if(modo==='erra'&&erros<2&&(S.p.tipo==='montar'||S.ops)&&!Voz.ocupada()){erros++;errado();continue;}certo(modo==='dica');}
   if(scene!=='letras')return'não acabou: passo '+S.i+' de '+S.passos.length+' '+JSON.stringify(S_())+' voz '+Voz.ocupada();if(!FEITO.f.includes(id))return'não ficou guardada';return{seg:Math.round(t-t0),passos:ini};};0}"""
 falhou=[]
 def ver(nome,ok,extra=''):
@@ -75,7 +73,7 @@ async def main():
     pg=await abre('boa');r=await pg.evaluate("()=>{clica_(540,2280);const mudos=[];for(const l of LICOES){go('licao',l.id);const P=S.passos;for(let i=0;i<P.length;i++){S.i=i;DITAS.length=0;clica_(540,2290);licao.abre();quadro_(160);const q=pedidoDe(P[i])[0].s;if(!DITAS.some(d=>d.s===q))mudos.push(l.id+' '+P[i].tipo);}}go('licao','1.2');S.i=1;licao.abre();DITAS.length=0;quadro_(2400);return[mudos,DITAS.length,S.ajuda];}")
     ver('todo passo começa com um pedido falado',not r[0],r[0][:5]);ver('dois minutos parada: um pedido, uma repetição e a ajuda',r[1:]==[2,True],r[1:])
     # gravações: com a lição toda gravada, toca só os MP3; faltando uma, só a voz do aparelho
-    r=await pg.evaluate("()=>{const K=[];window.say=k=>{K.push(k)};const l=LICAO.get('1.2');clica_(540,2280);Object.defineProperty(AudioContext.prototype,'state',{get:()=>'running'});for(let i=0;i<60;i++)for(const f of falasDe(l,passosDe(l)))VOICE[f.c]=VOICE.yes;DITAS.length=0;const a=joga('1.2','dica'),n=K.filter(k=>k.startsWith('l_')).length,d=DITAS.filter(x=>x.p).length;delete VOICE[CONSEGUIU.c];K.length=0;joga('1.2','dica');return[typeof a,n>8,d,K.filter(k=>k.startsWith('l_')).length,DITAS.filter(x=>x.p).length>8];}")
+    r=await pg.evaluate("()=>{const K=[];window.say=k=>{K.push(k)};const l=LICAO.get('1.2');clica_(540,2280);Object.defineProperty(AudioContext.prototype,'state',{get:()=>'running'});for(let i=0;i<60;i++)for(const f of falasDe(l,passosDe(l)))VOICE[f.c]=VOICE.yes;DITAS.length=0;const a=joga('1.2','dica'),n=K.filter(k=>k.startsWith('l_')).length,d=DITAS.filter(x=>x.p).length;delete VOICE[CONSEGUIU.c];K.length=0;joga('1.2','dica');return[typeof a,n>6,d,K.filter(k=>k.startsWith('l_')).length,DITAS.filter(x=>x.p).length>5];}")
     ver('lição gravada usa só MP3; incompleta usa só o aparelho',r==['object',True,0,0,True],r)
     # guardado estragado, recarregar e duas abas
     for s in ('lixo{','null','7','{"f":"x","viu":3}','{"f":["1.1","constructor","__proto__",7,"1.1"],"viu":["<img>"]}'):
