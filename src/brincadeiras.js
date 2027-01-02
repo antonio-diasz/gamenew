@@ -193,7 +193,7 @@ const vidro={
   S.j=P.map(([x,y,w,h],i)=>({x,y,w,h,k:ks[i],R:raspa.nova(x,y,w,h),ab:0}));if(!tres)for(let i=0;i<7;i++)raspa.passa(S.j[0].R,{x:330+i*45,y:1000+Math.sin(i)*25},90);},
  down(p){aponta(p);S.ult=null;vidro.esf(p,150);},move(p){if(segue(p))vidro.esf(p,130);},up(){larga();S.ult=null;},
  esf(p,r){if(S.wait||S.fim)return;for(const j of S.j){if(j.ab||Math.abs(p.x-j.x)>j.w/2+80||Math.abs(p.y-j.y)>j.h/2+80)continue;raspa.linha(j.R,S.ult,p,F.janelas===3?r*.85:r);if(t>(S.tic||0)){S.tic=t+.22;tone(rnd(700,980),.07,.035,0,'sine');}
-   if(raspa.limpo(j.R)>.62){j.ab=t;if(j.k===S.want){S.fim=t;S.n++;certo(j.x,j.y,S.n);prox(2,()=>{S.fim=0;if(S.n>=F.r)win();else vidro.rodada();});}else tone(tomDe(j.k),.35,.1,0,'sine');}}S.ult={x:p.x,y:p.y};},
+   if(raspa.limpo(j.R)>.5){j.ab=t;if(j.k===S.want){S.fim=t;S.n++;certo(j.x,j.y,S.n);prox(2,()=>{S.fim=0;if(S.n>=F.r)win();else vidro.rodada();});}else tone(tomDe(j.k),.35,.1,0,'sine');}}S.ult={x:p.x,y:p.y};},
  dica(){const j=!S.fim&&S.j.find(j=>!j.ab&&j.k===S.want),o=j&&raspa.falta(j.R,S.ult||{x:j.x-100,y:j.y});return o&&{de:{x:lim(o.x-90,130,950),y:o.y},para:{x:lim(o.x+90,130,950),y:o.y},gesto:'esfrega'};},
  draw(){faixa(-1000,5000,'#f6dcb8','#e9c090');g.fillStyle='rgba(190,120,60,.10)';for(let x=-2960;x<4000;x+=180)g.fillRect(x,-1000,60,6000);faixa(2060,5000,'#b9743a','#9a5a2a');
   for(const j of S.j){const{x,y,w,h}=j;caixa(x,y,w+84,h+84,46,'#a9683a');g.save();g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,20);g.clip();const b=img.bg_lago,e=Math.max(w/b.width,h/b.height)*1.15;if(b.width)g.drawImage(b,x-b.width*e/2,y-b.height*e*.42,b.width*e,b.height*e);
