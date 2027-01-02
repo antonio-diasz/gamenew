@@ -15,7 +15,7 @@ for n in ['fecha','boca']:
     b=io.BytesIO(); Image.open(f'art/caca_{n}.png').save(b,'WEBP',quality=90); art['caca_'+n]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 N5=['laco','bone','palha','coroa','lenco','oculos','cachecol','capa','capa_no','carro_azul','carro_amarelo','bandeira','bola','toalha_azul','pipa','barraca','flor','florcabeca','chapeu_pato','gravata','lenco_porco','cadeado','lojinha','pote','prato','joaninha','concha','peixe','borboleta','morango']
 # brincadeiras das fases 11 a 50 (arte-fonte/make5.py)
-N6=['toca','terra','regador','broto','planta','balde','copo','rede','nenufar','lotus','ninho','casquinha','gelado_rosa','gelado_amarelo','gelado_azul','barco','ilha','torre','castelo','pazinha','lanterna','vagalume','lua','copa','urso_dorme','coelho_dorme','elefante_dorme','gato_dorme','peixe_azul','peixe_rosa']
+N6=['toca','terra','regador','broto','planta','balde','copo','rede','nenufar','lotus','ninho','casquinha','gelado_rosa','gelado_amarelo','gelado_azul','barco','ilha','torre','castelo','pazinha','lanterna','vagalume','lua','copa','urso_dorme','coelho_dorme','elefante_dorme','gato_dorme','peixe_azul','peixe_rosa','abelha']
 TAM=dict(copa=760,lua=480,ilha=480,castelo=520)
 for n in N5+N6:
     im=Image.open(f'art/{n}.png').convert('RGBA'); im=im.crop(im.getbbox()); im.thumbnail((TAM.get(n,400),)*2); b=io.BytesIO(); im.save(b,'WEBP',quality=88)
@@ -31,5 +31,5 @@ html='''<!doctype html>
 <body><canvas id="c"></canvas><div id="err" hidden></div>
 <script>const ART='''+json.dumps(art)+''';const VOICE='''+json.dumps(voice)+''';</script>
 <script>
-'''+open('src/caca_viva.js').read()+open('src/brincadeiras.js').read()+open('src/game.js').read()+'</script></body></html>\n'
-open('index.html','w').write(html); print(len(html), len(voice))
+'''+open('src/caca_viva.js').read()+open('src/brincadeiras.js').read()+'const CURSO='+json.dumps(json.load(open('src/letras.json')),ensure_ascii=False,separators=(',',':'))+';\n'+open('src/letras.js').read()+open('src/game.js').read()+'</script></body></html>\n'
+open('index.html','w',encoding='utf-8').write(html); print(len(html), len(voice))

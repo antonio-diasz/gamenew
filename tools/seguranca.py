@@ -54,7 +54,10 @@ async def main():
     for n in T50:
       await pg.evaluate(f"go('jogo',{n})");await pg.wait_for_timeout(60)
       await pg.evaluate("()=>{for(let i=0;i<60;i++){const a=()=>Math.random()*390,b=()=>120+Math.random()*724;f('pointerdown',a(),b());f('pointermove',a(),b());f('pointerdown',a(),b(),9);f(i%5?'pointerup':'pointercancel',a(),b());}}");await pg.wait_for_timeout(60)
-    ver('telas, 50 fases e toques ao acaso sem erro',not pg.erros,pg.erros[:3])
+    for n in range(0,43,3):
+      await pg.evaluate(f"go('letras',{{u:{n}%9}})");await pg.wait_for_timeout(40);await pg.evaluate(f"go('licao',LICOES[{n}].id)");await pg.wait_for_timeout(60)
+      await pg.evaluate("()=>{for(let i=0;i<60;i++){const a=()=>Math.random()*390,b=()=>120+Math.random()*724;f('pointerdown',a(),b());f('pointermove',a(),b());f('pointerdown',a(),b(),9);f(i%5?'pointerup':'pointercancel',a(),b());}}");await pg.wait_for_timeout(60)
+    ver('telas, 50 fases, letras e toques ao acaso sem erro',not pg.erros,pg.erros[:3])
     ver('nenhum pedido à rede',not[u for u in pg.pedidos if not u.startswith(('data:',base+'/'))],pg.pedidos[-3:])
     for nome,s,est,itens in SAVES:
       pg.erros.clear();await pg.evaluate("s=>localStorage.setItem('passeio-caca-1',s)",s);await pg.reload();await pg.wait_for_timeout(400)
