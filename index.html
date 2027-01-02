@@ -814,7 +814,7 @@ const EX={
   init:poeRespostas,
   /* tocar no modelo diz o nome dele; no resto do cartão, repete o pedido */
   down(q){if(tocaResposta(q)||q.y>=1100)return;const d=S.p.de;if(d&&S.p.q==='quantos'){S.mostra=-1;Voz.diz(conta_(S.p));}else if(d&&q.x<650&&q.x>300&&q.y>300)Voz.diz([d.k==='letra'?fala(maius(nomeLetra(d.v))+'.'):esse(d.v)]);else licao.repete();},
-  draw(p){/* na primeira pergunta, sem voz no aparelho ou depois de um erro, o modelo igual à resposta aparece no cartão */const n=p.q==='quantos',m=p.de||(Voz.muda()||S.err||!S.i?p.certa:null),v=m?{x:830,y:600,s:300}:{x:665,y:600,s:420};if(m)desenhaItem(m,470,n?550:600,m.k==='sil'?380:m.k==='letra'?500:400,'verm');if(n)for(let i=0;i<=S.mostra;i++)pedrinha(470+(i-(p.p.length-1)/2)*92,800,40,true);lugarVazio(v.x,v.y,v.s);desenhaRespostas(v);}},
+  draw(p){/* na primeira pergunta, sem voz no aparelho ou depois de um erro, o modelo igual à resposta aparece no cartão */const n=p.q==='quantos',m=p.de||(Voz.muda()||S.err||!S.i||p.q==='sil'&&S.i===2?p.certa:null),v=m?{x:830,y:600,s:300}:{x:665,y:600,s:420};if(m)desenhaItem(m,470,n?550:600,m.k==='sil'?380:m.k==='letra'?500:400,'verm');if(n)for(let i=0;i<=S.mostra;i++)pedrinha(470+(i-(p.p.length-1)/2)*92,800,40,true);lugarVazio(v.x,v.y,v.s);desenhaRespostas(v);}},
  /* 2. passar o dedo na letra: a tinta fica, mesmo levantando o dedo; com 70% ela completa-se */
  tracar:{maoDura:3.6,
   init(p){S.T=tracosDe(p.c).map(d=>{const q=document.createElementNS('http://www.w3.org/2000/svg','path');q.setAttribute('d',d);const c=q.getTotalLength(),n=Math.max(2,Math.round(c/4)),P=[];for(let i=0;i<=n;i++){const a=q.getPointAtLength(c*i/n);P.push({u:a.x,v:a.y,x:540+(a.x-50)*ESC_TRACO,y:1180+(a.y-70)*ESC_TRACO,ok:false});}return P;});S.cheia=false;},
