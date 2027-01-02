@@ -125,12 +125,9 @@ const maius=s=>s[0].toUpperCase()+s.slice(1),nomeFig=k=>CURSO.figuras[k].nome,se
 const nomeLetra=c=>CURSO.letras[c].fala,falaSil=s=>CURSO.silabas[s[0]][s],daPalavra=w=>w.toLowerCase();
 const velha=(p,k)=>p+k;/* gravações do passeio, usadas só se o aparelho não tiver voz */
 const esse=k=>artigo(k)?fala({o:'Esse é ',a:'Essa é ',os:'Esses são '}[artigo(k)]+nomeFig(k)+'.',velha('is_',k)):fala('Aqui a Cacá diz: '+k+'.');
-const figura=v=>({k:'fig',v}),umaLetra=v=>({k:'letra',v}),umaSilaba=v=>({k:'sil',v});
+const figura=v=>({k:'fig',v}),umaLetra=v=>({k:'letra',v}),umaSilaba=v=>({k:'sil',v}),quantos=v=>({k:'num',v});
 const igual=(a,b)=>a.k===b.k&&a.v===b.v;
-/* o que se diz ao tocar num cartão de "conhecer" */
-function falaCartao(c){if(c.k==='sil')return silaba(falaSil(c.v));if(c.k==='letra')return fala(maius(nomeLetra(c.v))+'.');
- if(!c.letra)return fala(maius(nomeFig(c.v))+'.',velha('is_',c.v));const L=CURSO.letras[c.letra];return fala(L.tem?maius(semArtigo(c.v))+' tem '+L.fala+'.':maius(L.fala)+', de '+semArtigo(c.v)+'.');}
-const erroFala=o=>o.k==='fig'?esse(o.v):o.k==='letra'?fala('Essa é a letra '+nomeLetra(o.v)+'.'):fala('Esse é o '+falaSil(o.v)+'.');
+const NUMERO=['','um','dois','três','quatro'],erroFala=o=>o.k==='num'?fala('Aqui tem '+NUMERO[o.v]+'.'):o.k==='fig'?esse(o.v):o.k==='letra'?fala('Essa é a letra '+nomeLetra(o.v)+'.'):fala('Esse é o '+falaSil(o.v)+'.');
 
 /* ==== RECEITAS: cada lição vira uma lista de 3 a 6 passos ==== */
 /* letras e sons parecidos não aparecem juntos */
@@ -145,37 +142,37 @@ function ler(w,l,n){const fim=LICOES.indexOf(l),vistas=[...new Set(LICOES.slice(
  let o=vistas.filter(v=>v!==w&&(l.id==='3.7'||!gente.includes(v)||!gente.includes(w)));if(l.u<8){const dif=o.filter(v=>v.slice(0,2)!==w.slice(0,2));if(dif.length>=n-1)o=dif;}
  const f=v=>figura(CURSO.palavras[v].fig);return{...achar('ler',f(w),o.map(f),n),tipo:'ler',w};}
 const RECEITA={
- figuras(l){const F=l.itens.map(figura);return[{tipo:'conhecer',cartoes:F},...sorteia(F).map((c,i)=>achar('fig',c,F,i<2?2:3))];},
- pedacinhos:l=>l.itens.map(k=>({tipo:'pedacinhos',fig:k,p:CURSO.ouvir[k].map(silaba)})),
+ figuras(l){const F=l.itens.map(figura);return sorteia(F).map((c,i)=>achar('fig',c,F,i<2?2:3));},
+ pedacinhos:l=>l.itens.map(k=>{const p=CURSO.ouvir[k].map(silaba),n=p.length;return achar('quantos',quantos(n),[quantos(n===2?3:n-1)],2,{de:figura(k),p});}),
  som:l=>l.itens.map(q=>achar(q.pergunta,figura(q.certa),[figura(q.contra)],2,{de:figura(q.de)})),
  letra(l){const c=l.itens[0],L=umaLetra(c),f=CURSO.letras[c].fig,ant=letrasAntes(l).map(umaLetra),com=semAcento(c);
   const outras=CURSO.unidades[0].licoes.flatMap(q=>q.itens).filter(k=>semAcento(semArtigo(k))[0].toUpperCase()!==com).map(figura);
-  return[{tipo:'conhecer',cartoes:[L,{...figura(f),letra:c}]},{tipo:'tracar',c},achar('letra',L,[umaLetra(l.contra)],2),achar('comeca',figura(f),outras,2,{de:L}),achar('letra',L,ant.length?ant:[umaLetra(l.contra)],3)];},
+  return[achar('letra',L,[umaLetra(l.contra)],2),{tipo:'tracar',c},achar('comeca',figura(f),outras,2,{de:L}),achar('letra',L,ant.length?ant:[umaLetra(l.contra)],3)];},
  revisao:l=>sorteia(l.itens).map(c=>achar('letra',umaLetra(c),l.itens.map(umaLetra),3)),
- familia(l){const c=l.itens[0],q=CURSO.letras[c],F=Object.keys(CURSO.silabas[c]).map(umaSilaba),[a,b]=sorteia(F);
-  return[{tipo:'conhecer',cartoes:[umaLetra(c),{...figura(q.fig||q.tem),letra:c}]},{tipo:'tracar',c},{tipo:'conhecer',cartoes:F},achar('sil',a,F,2),achar('sil',b,F,3)];},
+ familia(l){const c=l.itens[0],F=Object.keys(CURSO.silabas[c]).map(umaSilaba),[a,b]=sorteia(F);
+  return[achar('letra',umaLetra(c),letrasAntes(l).filter(d=>!parecidas(c,semAcento(d))).map(umaLetra),2),{tipo:'tracar',c},achar('sil',a,F,2),achar('sil',b,F,3)];},
  palavras:l=>[...l.itens.map(w=>montar(w,l)),...[...l.itens,...l.rever||[]].map(w=>ler(w,l,2))],
  ler:l=>[...l.itens.map(w=>ler(w,l,3)),montar(l.itens[l.itens.length-1],l)]};
 const passosDe=l=>RECEITA[l.receita](l);
 const EM={o:'no ',a:'na ',os:'nos '};
 function pedidoDe(p){switch(p.tipo){
- case'conhecer':return[fala('Toque para ouvir.')];
- case'pedacinhos':return[fala('Vamos partir a palavra '+semArtigo(p.fig)+'. Toque nas pedras.')];
  case'tracar':return[fala('Passe o dedo na letra '+nomeLetra(p.c)+'.',0,'Passe o dedo na letra '+p.c+'.')];
  case'montar':return[fala('Monte a palavra '+daPalavra(p.w)+'.')];
  case'ler':return[fala('Leia e toque na figura.')];/* nunca diz a palavra antes */}
  const v=p.certa.v;switch(p.q){case'fig':return[fala('Toque '+EM[artigo(v)]+semArtigo(v)+'.',velha('find_',v))];case'letra':return[fala('Toque na letra '+nomeLetra(v)+'.',0,'Toque na letra '+v+'.')];case'sil':return[fala('Toque no '+falaSil(v)+'.',0,'Toque no '+v+'.')];
+  case'quantos':return[fala('Quantos pedaços tem '+semArtigo(p.de.v)+'?')];
   case'comeca':return[fala('Qual começa com '+nomeLetra(p.de.v)+'?',0,'Qual começa com '+p.de.v+'?')];case'rima':return[fala(maius(semArtigo(p.de.v))+' rima com quem?'),...nomesDe(p)];default:return[fala('Quem começa igual a '+semArtigo(p.de.v)+'?'),...nomesDe(p)];}}
 /* rima e começo igual: a voz nomeia as opções na ordem da tela, uma fala por nome */
 const nomesDe=p=>p.ops.map(o=>fala(maius(semArtigo(o.v))+'!'));
 function certoDe(p){switch(p.tipo){
- case'conhecer':return[];case'pedacinhos':return[fala(maius(semArtigo(p.fig))+'!')];case'tracar':return[fala('Letra '+nomeLetra(p.c)+'!')];
+ case'tracar':return[fala('Letra '+nomeLetra(p.c)+'!')];
  case'montar':return[...p.p.map(q=>q.f),fala(maius(daPalavra(p.w))+'!')];case'ler':return[fala('Isso! '+maius(daPalavra(p.w))+'.')];}
  const v=p.certa.v;switch(p.q){case'fig':return[fala('Isso! '+maius(nomeFig(v))+'.',velha('is_',v))];case'letra':return[fala('Isso! Letra '+nomeLetra(v)+'.')];case'sil':return[fala('Isso! '+maius(falaSil(v))+'.')];
+  case'quantos':return[fala('Isso! '+maius(NUMERO[v])+' pedaços.')];
   case'comeca':return[fala(maius(nomeLetra(p.de.v))+', de '+semArtigo(v)+'.')];default:return[fala(maius(semArtigo(p.de.v))+', '+semArtigo(v)+'.')];}}
 const CONSEGUIU=fala('Você conseguiu!','parabens'),CHEGA=fala('Chega por hoje? Vamos brincar lá fora!'),ESCOLHA=fala('Toque no botão verde.');
 /* tudo o que uma lição pode dizer: serve para a lista de gravação e para saber se ela já está toda gravada */
-function falasDe(l,P){const L=l.explica?[fala(l.explica)]:[];for(const p of P){L.push(...pedidoDe(p),...certoDe(p));if(p.cartoes)L.push(...p.cartoes.map(falaCartao));if(p.ops)L.push(...p.ops.filter(o=>!igual(o,p.certa)).map(erroFala));
+function falasDe(l,P){const L=l.explica?[fala(l.explica)]:[];for(const p of P){L.push(...pedidoDe(p),...certoDe(p));if(p.ops)L.push(...p.ops.filter(o=>!igual(o,p.certa)).map(erroFala));
   if(p.p)L.push(...p.p.map(q=>q.f||q));if(p.intrusa)L.push(silaba(falaSil(p.intrusa)));if(p.tipo==='ler')L.push(...pedacosDe(p.w).map(q=>q.f));}return[...L,CONSEGUIU];}
 
 const falasTrilha=()=>[CHEGA,ESCOLHA,...CURSO.unidades.map(u=>fala(u.nome))];
@@ -209,21 +206,21 @@ const letras={
   abas(true);if(S.vai&&t>S.vai.t)go('licao',S.vai.l.id);}};
 
 /* ==== LIÇÃO ==== */
-const CARTOES={2:[[300,1120],[780,1120]],3:[[300,800],[780,800],[540,1280]],4:[[300,640],[780,640],[300,1120],[780,1120]],5:[[300,640],[780,640],[300,1120],[780,1120],[540,1600]]};
 const RESPOSTAS={2:[[290,1500],[790,1500]],3:[[290,1330],[790,1330],[540,1810]]};
-const PEDRAS={2:[390,690],3:[240,540,840],4:[165,415,665,915]},ESPACOS={2:[[375,705],300],3:[[230,540,850],290],4:[[192,424,656,888],216]},LUGAR_PECA=[[290,1510],[790,1510],[290,1850],[790,1850]];
+const ESPACOS={2:[[375,705],300],3:[[230,540,850],290],4:[[192,424,656,888],216]},LUGAR_PECA=[[290,1510],[790,1510],[290,1850],[790,1850]];
 const OUVIR={x:170,y:470},OUVIR2={x:930,y:2030},PEDIDO={x:665,y:600};
-function desenhaItem(c,x,y,s,cor='azul'){if(c.k==='fig')figuraNo(c.v,x,y,s*.72);else if(c.k==='letra')letra(c.v,x,y,s*.58,cor);else palavra(c.v,x,y,s*.4,cor,s*.8);}
-const temCartao=p=>p.tipo!=='conhecer'&&p.tipo!=='tracar',botaoOuvir=p=>temCartao(p)?OUVIR:OUVIR2;
+function desenhaItem(c,x,y,s,cor='azul'){if(c.k==='fig')figuraNo(c.v,x,y,s*.72);else if(c.k==='num')for(let i=0;i<c.v;i++)pedrinha(x+(i-(c.v-1)/2)*s*.215,y,s*.092,true);else if(c.k==='letra')letra(c.v,x,y,s*.58,cor);else palavra(c.v,x,y,s*.4,cor,s*.8);}
+const temCartao=p=>p.tipo!=='tracar',botaoOuvir=p=>temCartao(p)?OUVIR:OUVIR2;
 const licao={
  init(id){const l=S.l=LICAO.get(id)||LICOES[0];S.passos=passosDe(l);S.n=S.passos.length;S.i=0;Voz.gravada=falasDe(l,S.passos).every(f=>f.c in VOICE);licao.abre();},
  /* entra num passo: o pedido é sempre falado */
- abre(){const p=S.p=S.passos[S.i];Object.assign(S,{err:0,ajuda:false,falou:false,tocou:false,parado:t,certa:0,drag:null,t0:t,maoT:0,ops:null,c:null,pc:null,muda:Voz.muda()});
-  EX[p.tipo].init(p);const L=[...(S.i===0&&S.l.explica?[fala(S.l.explica)]:[]),...pedidoDe(p)];Voz.diz([...L,...(EX[p.tipo].entrada?EX[p.tipo].entrada(p):[])]);},
+ abre(){const p=S.p=S.passos[S.i];Object.assign(S,{err:0,ajuda:false,falou:false,tocou:false,parado:t,certa:0,drag:null,t0:t,maoT:0,mostra:-1,ops:null,pc:null,muda:Voz.muda()});
+  EX[p.tipo].init(p);Voz.diz(pedidoDe(p));},
  /* dizer outra vez o pedido */
  repete(){if(S.fim||S.certa)return;Voz.diz(pedidoDe(S.p));},
- acertou(){if(S.certa)return;S.certa=t;S.drag=null;[659,880].forEach((f,i)=>ac&&tone(f,.35,.1,ac.currentTime+i*.13));Voz.diz(certoDe(S.p));},
- errou(o,falas){o.nao=t+.6;S.err++;if(S.err>1)S.ajuda=true;Voz.diz([...falas,...pedidoDe(S.p)]);},
+ acertou(){if(S.certa)return;S.certa=t;S.drag=null;[659,880].forEach((f,i)=>ac&&tone(f,.35,.1,ac.currentTime+i*.13));/* a regra da lição vem depois do acerto, não antes de jogar */Voz.diz([...certoDe(S.p),...(S.i===0&&S.l.explica?[fala(S.l.explica)]:[])]);},
+ /* o erro vê-se: a peça fica com um xis e o modelo aparece ao lado do pedido */
+ errou(o,falas){o.nao=t+.6;o.xis=t;S.err++;if(S.err>1)S.ajuda=true;Voz.diz([...falas,...pedidoDe(S.p)]);},
  segue(){const p=S.p;if(S.err>1&&!p.volta&&p.ops)S.passos.push({...p,volta:true,ops:sorteia([p.certa,p.ops.find(o=>!igual(o,p.certa))])});
   if(p.tipo==='montar'&&S.err>1&&!p.volta)S.passos.push({...p,volta:true,intrusa:null});
   S.i++;if(S.i<S.passos.length){licao.abre();return;}
@@ -232,19 +229,18 @@ const licao={
   /* o toque responde na hora e corta a voz: esperar a fala acabar parecia jogo travado */EX[S.p.tipo].down(p);},
  move(p){const e=S.p&&EX[S.p.tipo];if(!e||!e.move||S.certa)return;if(S.drag)S.parado=t;e.move(p);},
  up(){const e=S.p&&EX[S.p.tipo];if(e&&e.up&&!S.certa)e.up();S.drag=null;},
- /* a cada 8 s parada: primeiro repete o pedido (e mostra a mão, onde o gesto é novo); depois dá a ajuda do segundo erro; depois, silêncio */
+ /* a cada 8 s parada: primeiro repete o pedido (e mostra a mão, onde há gesto); depois dá a ajuda do segundo erro; depois, silêncio */
  cuida(){const p=S.p,e=EX[p.tipo];if(S.muda&&!Voz.muda()){S.muda=false;licao.repete();return;}S.muda=Voz.muda();
-  if(e.mao&&!FEITO.viu.includes(p.tipo)&&e.pronta()){FEITO.viu.push(p.tipo);guardaLetras();S.maoT=t;}
   if(Voz.ocupada()||S.drag||S.maoT){S.parado=t;return;}if(t-S.parado<8)return;S.parado=t;
   if(!S.falou){S.falou=true;licao.repete();}else if(!S.ajuda)S.ajuda=true;else if(!S.tocou)return;
   S.tocou=false;if(e.mao)S.maoT=t;},
  draw(){Voz.passo();if(S.fim){licao.drawFim();return;}
-  if(S.certa){if(t-S.certa>1.2&&!Voz.ocupada()){licao.segue();if(S.fim){licao.drawFim();return;}}}
+  if(S.certa){if(t-S.certa>(Voz.muda()&&!S.i&&S.l.explica?3.5:1.2)&&!Voz.ocupada()){licao.segue();if(S.fim){licao.drawFim();return;}}}
   else licao.cuida();
   const p=S.p,e=EX[p.tipo];licao.topo();
   if(temCartao(p)){shadow(170,905,100);cap(170,905,S.certa?'happy':'idle',250);caixa(PEDIDO.x,PEDIDO.y,730,600,90);}else{shadow(170,2130,90);cap(170,2130,S.certa?'happy':'idle',220);}
   const b=botaoOuvir(p),f=Voz.falando()?1+Math.sin(t*9)*.05:1;botaoSom(b.x,b.y,92*f);e.draw(p);
-  if(Voz.muda())licao.legenda(S.l.explica&&!S.i&&t-S.t0<4?S.l.explica:pedidoDe(p)[0].lido);if(S.maoT&&!S.certa){const D=e.maoDura||3.4,q=t-S.maoT;if(q>D)S.maoT=0;else e.mao(p,q,D);}},
+  if(Voz.muda())licao.legenda(S.l.explica&&!S.i&&S.certa?S.l.explica:pedidoDe(p)[0].lido);if(S.maoT&&!S.certa){const D=e.maoDura||3.4,q=t-S.maoT;if(q>D)S.maoT=0;else e.mao(p,q,D);}},
  /* uma pedrinha por passo; o carro anda. O passo que volta não ganha pedrinha */
  topo(){const n=S.n,p=Math.min(120,720/n),x0=640-(n-1)*p/2,i=Math.min(S.i,n-1);for(let k=0;k<n;k++){const x=x0+k*p;oval(x,178,44,38,'rgba(40,25,10,.2)');oval(x,170,44,38,k<S.i?'#3c7d22':'#a99c86');oval(x,165,40,33,k<S.i?'#6cb83f':'#ece3d2');if(k===i)fit(carroSpr(),x,142,120);}},
  /* sem voz: o pedido aparece escrito, para o adulto ler alto */
@@ -253,38 +249,29 @@ const licao={
   if(R.length>1)R.forEach((q,i)=>figuraNo(q.v,i?105:-105,0,190));else if(R[0].k==='fig')figuraNo(R[0].v,0,0,340);else palavra(R[0].v,0,0,200,CORNO.concat('verm'),400);g.restore();
   if(Voz.muda())licao.legenda(CONSEGUIU.s);if(t>winT&&!Voz.ocupada())go('letras',{nova:S.l.id});}};
 
-/* ==== OS 6 EXERCÍCIOS ====
+/* marca de erro: um xis calmo na peça errada */
+function xis(x,y,r,a=1){g.save();g.globalAlpha*=a;oval(x,y+r*.14,r,r,'rgba(60,35,15,.2)');oval(x,y,r,r,'#fff');oval(x,y,r*.84,r*.84,'#e5533d');g.strokeStyle='#fff';g.lineWidth=r*.26;g.lineCap='round';g.beginPath();for(const d of[-1,1]){g.moveTo(x-r*.34,y-r*.34*d);g.lineTo(x+r*.34,y+r*.34*d);}g.stroke();g.restore();}
+/* diz a palavra aos pedaços; cada um põe uma pedrinha debaixo da figura, para contar */
+const conta_=p=>p.p.map((f,i)=>({...f,ao(){S.mostra=i;pop(600+i*110);}}));
+/* ==== OS 4 EXERCÍCIOS ====
    init prepara; down/move/up tocam; draw desenha; mao = mostra o gesto */
 /* respostas em cartões: serve a "achar" e a "ler" */
 function poeRespostas(p){const P=RESPOSTAS[p.ops.length];S.ops=p.ops.map((c,i)=>({c,x:P[i][0],y:P[i][1],nao:0}));}
-function tocaResposta(q){const o=perto(S.ops,q,265);if(!o)return false;if(igual(o.c,S.p.certa)){S.foi=o;burst(o.x,o.y-20,6,CONF);licao.acertou();}else licao.errou(o,[erroFala(o.c)]);return true;}
+function tocaResposta(q){const o=perto(S.ops,q,265);if(!o)return false;if(igual(o.c,S.p.certa)){S.foi=o;burst(o.x,o.y-20,6,CONF);licao.acertou();}else {S.mostra=-1;licao.errou(o,[erroFala(o.c),...(S.p.q==='quantos'?conta_(S.p):[])]);}return true;}
 /* voa: onde a resposta certa vai encaixar */
 function desenhaRespostas(voa){for(const o of[...S.ops].sort(a=>a===S.foi?1:-1)){const certa=igual(o.c,S.p.certa),foi=S.certa&&o===S.foi,k=foi?suave((t-S.certa-.25)/.55):0;
   let x=o.x+(o.nao>t?Math.sin(t*22)*9:0),y=o.y,s=430*(S.ajuda&&certa&&!foi?1.06+Math.sin(t*4)*.015:1);
   if(foi){y-=20;brilho(x,y,270*(1-k));if(voa){x=mix(x,voa.x,k);y=mix(y,voa.y,k);s=mix(s,voa.s,k);}}
-  g.save();g.globalAlpha=(S.certa&&!foi)||(S.ajuda&&!certa)?.35:1;g.translate(x,y);g.scale(s/430,s/430);caixa(0,0,430,430,80,'#fff8e7',foi?'#6cb83f':'#f0dcb4');desenhaItem(o.c,0,0,430);g.restore();}}
+  g.save();g.globalAlpha=(S.certa&&!foi)||(S.ajuda&&!certa)?.35:1;g.translate(x,y);g.scale(s/430,s/430);caixa(0,0,430,430,80,'#fff8e7',foi?'#6cb83f':o.xis?'#e5533d':'#f0dcb4');/* em "ler", a figura errada mostra o nome dela, para comparar com a palavra */const w=o.xis&&S.p.tipo==='ler'&&Object.keys(CURSO.palavras).find(w=>CURSO.palavras[w].fig===o.c.v);if(w){figuraNo(o.c.v,0,-45,250);palavra(w,0,145,78,'azul',350);}else desenhaItem(o.c,0,0,430);if(o.xis&&!foi){g.globalAlpha=1;xis(172,-172,54);}g.restore();}}
 const EX={
- /* 1. tocar em cada cartão para ouvir; não há erro */
- conhecer:{
-  init(p){const P=CARTOES[p.cartoes.length];S.c=p.cartoes.map((c,i)=>({c,x:P[i][0],y:P[i][1],on:0}));},
-  down(q){const c=perto(S.c,q,255);if(!c)return;/* acende e fala na hora */c.on=t;pop(880);Voz.diz([falaCartao(c.c)]);},
-  draw(){for(const c of S.c){const j=c.on?Math.max(0,1-(t-c.on)/.4):0,s=S.ajuda&&!c.on?1.04:1;g.save();g.translate(c.x,c.y);g.scale(s+j*.05,s+j*.05);caixa(0,0,430,430,80,c.on?'#fff8e7':'#ece3d2',c.on?'#f5b82e':'#f0dcb4');
-    g.globalAlpha=c.on?1:.72;desenhaItem(c.c,0,0,430);g.globalAlpha=1;if(!c.on)botaoSom(158,158,40);g.restore();}
-   if(!S.certa&&S.c.every(c=>c.on)&&!Voz.ocupada())licao.acertou();}},
- /* 2. achar o que a voz pede: a resposta certa voa para o lugar vazio */
+ /* 1. achar o que a voz pede: a resposta certa voa para o lugar vazio */
  achar:{
   init:poeRespostas,
   /* tocar no modelo diz o nome dele; no resto do cartão, repete o pedido */
-  down(q){if(tocaResposta(q)||q.y>=1100)return;const d=S.p.de;if(d&&q.x<650&&q.x>300&&q.y>300)Voz.diz([d.k==='letra'?fala(maius(nomeLetra(d.v))+'.'):esse(d.v)]);else licao.repete();},
-  draw(p){/* sem voz no aparelho, o modelo igual à resposta aparece no cartão */const m=p.de||(Voz.muda()?p.certa:null),v=m?{x:830,y:600,s:300}:{x:665,y:600,s:420};if(m)desenhaItem(m,470,600,m.k==='sil'?380:m.k==='letra'?500:400,'verm');lugarVazio(v.x,v.y,v.s);desenhaRespostas(v);}},
- /* 3. partir a palavra: uma pedra por sílaba, da esquerda para a direita */
- pedacinhos:{
-  init(p){S.acesas=0;S.pd=PEDRAS[p.p.length].map(x=>({x,y:1500,t:-9}));},
-  down(q){const n=S.p.p.length,d=perto(S.pd,q,240);if(!d){if(q.y<1100)licao.repete();return;}/* pedra acesa repete o pedaço dela; apagada, acende a próxima */const j=S.pd.indexOf(d),i=j<S.acesas?j:S.acesas;if(i>=n)return;if(i===S.acesas)S.acesas++;S.pd[i].t=t;pop(600+i*110);Voz.diz([S.p.p[i]]);},
-  draw(p){const n=p.p.length,j=Math.max(0,1-(t-S.pd[Math.max(0,S.acesas-1)].t)/.35);figuraNo(p.fig,PEDIDO.x,PEDIDO.y,430*(1+j*.05));
-   S.pd.forEach((d,i)=>{const on=i<S.acesas,k=Math.max(0,1-(t-d.t)/.35);if(!on&&i===S.acesas&&S.ajuda)brilho(d.x,d.y,150);pedrinha(d.x,d.y-k*26,(n===4?106:112)*(1+k*.08),on);});if(!S.certa&&S.acesas===n&&!Voz.ocupada())licao.acertou();}},
- /* 4. passar o dedo na letra: a tinta fica, mesmo levantando o dedo; com 70% ela completa-se */
- tracar:{maoDura:3.6,pronta:()=>!Voz.ocupada(),
+  down(q){if(tocaResposta(q)||q.y>=1100)return;const d=S.p.de;if(d&&S.p.q==='quantos'){S.mostra=-1;Voz.diz(conta_(S.p));}else if(d&&q.x<650&&q.x>300&&q.y>300)Voz.diz([d.k==='letra'?fala(maius(nomeLetra(d.v))+'.'):esse(d.v)]);else licao.repete();},
+  draw(p){/* na primeira pergunta, sem voz no aparelho ou depois de um erro, o modelo igual à resposta aparece no cartão */const n=p.q==='quantos',m=p.de||(Voz.muda()||S.err||!S.i||p.q==='sil'&&S.i===2?p.certa:null),v=m?{x:830,y:600,s:300}:{x:665,y:600,s:420};if(m)desenhaItem(m,470,n?550:600,m.k==='sil'?380:m.k==='letra'?500:400,'verm');if(n)for(let i=0;i<=S.mostra;i++)pedrinha(470+(i-(p.p.length-1)/2)*92,800,40,true);lugarVazio(v.x,v.y,v.s);desenhaRespostas(v);}},
+ /* 2. passar o dedo na letra: a tinta fica, mesmo levantando o dedo; com 70% ela completa-se */
+ tracar:{maoDura:3.6,
   init(p){S.T=tracosDe(p.c).map(d=>{const q=document.createElementNS('http://www.w3.org/2000/svg','path');q.setAttribute('d',d);const c=q.getTotalLength(),n=Math.max(2,Math.round(c/4)),P=[];for(let i=0;i<=n;i++){const a=q.getPointAtLength(c*i/n);P.push({u:a.x,v:a.y,x:540+(a.x-50)*ESC_TRACO,y:1180+(a.y-70)*ESC_TRACO,ok:false});}return P;});S.cheia=false;},
   atual:()=>S.T.find(P=>P.some(a=>!a.ok)),
   /* pinta junto ao dedo, só no traço mais perto (ou nos dois, onde se cruzam) */
@@ -302,30 +289,27 @@ const EX={
    g.save();g.strokeStyle='#fff';g.lineWidth=14;g.lineCap='round';g.setLineDash([2,46]);g.beginPath();P.slice(i).forEach((a,j)=>j?g.lineTo(a.x,a.y):g.moveTo(a.x,a.y));g.stroke();g.restore();
    if(!S.drag)disco(P[i].x,P[i].y,62*(1+Math.sin(t*4)*(S.ajuda?.1:.04)),'aberta');else if(S.T.flat().every(a=>a.ok))licao.acertou();},
   mao(p,q,D){const P=EX.tracar.atual();if(!P)return;const L=P.filter(a=>!a.ok),a=L[Math.min(L.length-1,Math.floor(suave((q-.5)/(D-1))*L.length))];g.globalAlpha=lim(Math.min(q*3,(D-q)*3),0,1);spr('mao',a.x+36,a.y+110,150);g.globalAlpha=1;}},
- /* 5. montar a palavra: tocar leva a peça ao próximo lugar; arrastar também vale */
- montar:{maoDura:3,pronta:()=>S.joga,
-  init(p){const n=p.p.length,[xs,w]=ESPACOS[n];S.lw=w;S.lug=xs.map((x,i)=>({x,y:1215,s:p.p[i].s,pc:null}));S.mostra=-1;S.joga=false;
+ /* 3. montar a palavra: tocar leva a peça ao próximo lugar; arrastar também vale */
+ montar:{maoDura:3,
+  init(p){const n=p.p.length,[xs,w]=ESPACOS[n];S.lw=w;S.lug=xs.map((x,i)=>({x,y:1215,s:p.p[i].s,pc:null}));
    const pos=p.p.length+(p.intrusa?1:0),ordem=sorteia(LUGAR_PECA.slice(0,pos).map((a,i)=>pos===3&&i===2?[540,1850]:a));
-   S.pc=[...p.p.map(q=>({s:q.s,f:q.f})),...(p.intrusa?[{s:p.intrusa,f:silaba(falaSil(p.intrusa)),fora:true}]:[])].map((q,i)=>{const[hx,hy]=ordem[i],l=S.lug[i];return{...q,i,hx,hy,x:l?l.x:hx,y:l?l.y:2600,z:0,em:null,nao:0};});
-   /* que não saia já na ordem certa */const[a,b]=S.pc;if(n===2&&!p.intrusa&&a.hx<b.hx)[a.hx,a.hy,b.hx,b.hy]=[b.hx,b.hy,a.hx,a.hy];},
-  /* mostra a palavra pronta e diz os pedaços; depois as peças descem baralhadas */
-  entrada:p=>p.p.map((q,i)=>({...q.f,ao(){S.mostra=i;pop(600+i*110);}})),
+   S.pc=[...p.p.map(q=>({s:q.s,f:q.f})),...(p.intrusa?[{s:p.intrusa,f:silaba(falaSil(p.intrusa)),fora:true}]:[])].map((q,i)=>{const[hx,hy]=ordem[i];return{...q,i,hx,hy,x:hx,y:hy,z:1,em:null,nao:0};});
+   /* que não saia já na ordem certa */const[a,b]=S.pc;if(n===2&&!p.intrusa&&a.hx<b.hx)[a.hx,a.hy,b.hx,b.hy]=[b.hx,b.hy,a.hx,a.hy];for(const c of S.pc){c.x=c.hx;c.y=c.hy;}},
   vez:()=>S.lug.find(l=>!l.pc),
   /* vale a sílaba do lugar da vez; CA e CÁ valem em qualquer ordem e cada uma vai ao seu lugar */
   serve(c){const l=EX.montar.vez();if(!l)return null;if(l.s===c.s)return l;return!c.fora&&semAcento(l.s)===semAcento(c.s)&&!S.lug[c.i].pc?S.lug[c.i]:null;},
-  down(q){/* tocar durante a apresentação salta-a e diz o pedaço tocado: as peças descem logo */
-   const l=S.lug.findIndex(l=>Math.abs(l.x-q.x)<S.lw/2+20&&Math.abs(l.y-q.y)<140),ja=l>=0&&(S.joga?S.lug[l].pc:S.pc[l]);if(!S.joga){if(t-S.t0<.3)return;Voz.para();S.joga=true;pop(640);}if(ja){pop(700);ja.toque=t;Voz.diz([ja.f]);return;}
+  down(q){/* a peça já posta diz o seu pedaço */const l=S.lug.findIndex(l=>Math.abs(l.x-q.x)<S.lw/2+20&&Math.abs(l.y-q.y)<140),ja=l>=0&&S.lug[l].pc;if(ja){pop(700);ja.toque=t;Voz.diz([ja.f]);return;}
    const c=S.pc.find(c=>!c.em&&Math.abs(c.x-q.x)<220&&Math.abs(c.y-q.y)<165);if(!c){if(q.y<1000)licao.repete();return;}S.drag=c;S.p0=q;S.off={x:c.x-q.x,y:c.y-q.y};S.mexeu=false;pop(640);},
   move(q){const c=S.drag;if(!c)return;if(dist(q,S.p0)>50)S.mexeu=true;if(S.mexeu){c.x=q.x+S.off.x;c.y=q.y+S.off.y;}},
   up(){const c=S.drag;S.drag=null;if(!c||S.mexeu&&c.y>1400)return;/* arrastada, vale o lugar onde foi solta, mesmo fora da ordem */const x=S.mexeu?perto(S.lug,c,S.lw*.75,l=>!l.pc):null,l=x&&x.s===c.s?x:EX.montar.serve(c);if(l){l.pc=c;c.em=l;pop(880);if(EX.montar.vez())Voz.diz([c.f]);else{Voz.para();licao.acertou();}}else licao.errou(c,[c.f]);},
-  draw(p){if(!S.joga&&!Voz.ocupada()&&t-S.t0>.6){S.joga=true;S.parado=t;}figuraNo(p.fig||CURSO.palavras[p.w].fig,PEDIDO.x,PEDIDO.y,430);const vez=EX.montar.vez();
-   S.lug.forEach(l=>{const k=S.joga&&l===vez&&!S.certa?1+Math.sin(t*4)*.025:1;caixa(l.x,l.y,S.lw*k,220*k,56,S.joga&&l===vez?'#fff8e7':'rgba(255,248,231,.7)',S.certa?'#6cb83f':'#e8a54b');});
-   for(const c of[...S.pc].sort(a=>a===S.drag?1:-1)){const d=c.em||(S.joga?{x:c.hx,y:c.hy}:c.fora?c:S.lug[c.i]),solto=S.joga&&!c.em;if(c!==S.drag||!S.mexeu){c.x+=(d.x-c.x)*f_(9);c.y+=(d.y-c.y)*f_(9);}c.z+=((solto?1:0)-c.z)*f_(9);if(c.fora&&!S.joga)continue;
-    const serve=S.ajuda&&!c.em&&S.joga&&EX.montar.serve(c),luzir=!S.joga&&S.mostra===c.i||c.toque&&t-c.toque<.3?1.12:S.certa?1+.1*Math.max(0,Math.sin((t-S.certa)*4-c.i)):1,x=c.x+(c.nao>t?Math.sin(t*22)*9:0);
+  draw(p){figuraNo(p.fig||CURSO.palavras[p.w].fig,PEDIDO.x,PEDIDO.y,430);const vez=EX.montar.vez();
+   S.lug.forEach(l=>{const k=l===vez&&!S.certa?1+Math.sin(t*4)*.025:1;caixa(l.x,l.y,S.lw*k,220*k,56,l===vez?'#fff8e7':'rgba(255,248,231,.7)',S.certa?'#6cb83f':'#e8a54b');/* depois de um erro, o lugar da vez mostra clarinho o que falta */if(l===vez&&S.err){const k=(S.lw-60)/340;g.globalAlpha=.3;palavra(l.s,l.x,l.y,150*k,'azul',340*k);g.globalAlpha=1;}});
+   for(const c of[...S.pc].sort(a=>a===S.drag?1:-1)){const d=c.em||{x:c.hx,y:c.hy},solto=!c.em;if(c!==S.drag||!S.mexeu){c.x+=(d.x-c.x)*f_(9);c.y+=(d.y-c.y)*f_(9);}c.z+=((solto?1:0)-c.z)*f_(9);
+    const serve=S.ajuda&&!c.em&&EX.montar.serve(c),luzir=c.toque&&t-c.toque<.3?1.12:S.certa?1+.1*Math.max(0,Math.sin((t-S.certa)*4-c.i)):1,x=c.x+(c.nao>t?Math.sin(t*22)*9:0);
     g.save();g.translate(x,c.y);const e=(serve?1.06:1)*luzir;g.scale(e,e);g.globalAlpha=S.ajuda&&solto&&!serve?.35:1;const w=mix(S.lw,400,c.z),h=mix(220,290,c.z);if(c.z>.05){g.save();g.globalAlpha*=c.z;caixa(0,0,w,h,70,'#fff8e7','#f0dcb4');g.restore();}
-    const k=mix((S.lw-60)/340,1,c.z);g.scale(k,k);palavra(c.s,0,0,150,'azul',340);g.restore();}},
+    const k=mix((S.lw-60)/340,1,c.z);g.scale(k,k);palavra(c.s,0,0,150,'azul',340);if(c.xis&&t-c.xis<2.4&&!c.em){g.globalAlpha=1;xis(168,-112,50,lim((2.4-t+c.xis)*3,0,1));}g.restore();}},
   mao(p,q,D){const c=S.pc.find(c=>!c.em&&EX.montar.serve(c));if(c)mao({de:{x:c.hx,y:c.hy}},q,D);}},
- /* 6. ler a palavra e achar a figura; as sílabas falam ao toque e, na ajuda, a palavra parte-se */
+ /* 4. ler a palavra e achar a figura; as sílabas falam ao toque e, na ajuda, a palavra parte-se */
  ler:{
   init(p){poeRespostas(p);const P=pedacosDe(p.w),c=comprimento(p.w),h=Math.min(170,650/c);let x=PEDIDO.x-c*h/2;S.sil=P.map(q=>{const w=comprimento(q.s)*h,o={...q,x:x+w/2,y:590,w,h};x+=w+VAO/140*h;return o;});},
   down(q){/* cada pedaço da palavra fala ao toque; a palavra inteira, só a criança a diz */if(q.x>300&&q.y>400&&q.y<800){const s=perto(S.sil,q,330);if(s){s.t=t;Voz.diz([s.f]);return;}}if(!tocaResposta(q)&&q.y<1100)licao.repete();},

@@ -23,10 +23,9 @@ OLHA=r"""()=>{const r={cena:scene,t,resp:RESP,por:[]};const P=(x,y)=>[OX+x*SCALE
  if(S.wait)r.por.push('espera');if(S.lock>t)r.por.push('trava');if(scene==='licao'){r.tipo=S.fim?'fim':S.p.tipo;r.i=S.i;if(S.certa)r.por.push('certa');if(Voz.ocupada())r.por.push('voz');
   if(S.fim){r.a=P(770,1130);return r;}const p=S.p;let q=null,z=null,m=null;
   if(S.ops){q=S.ops.find(o=>igual(o.c,p.certa));m=S.ops.find(o=>!igual(o.c,p.certa));}
-  else if(p.tipo==='conhecer')q=S.c.find(c=>!c.on)||null;else if(p.tipo==='pedacinhos')q=S.pd[S.acesas]||null;
   else if(p.tipo==='montar'){const c=S.pc.find(c=>!c.em&&EX.montar.serve(c));if(c){q=c;z=S.lug.find(l=>!l.pc&&l.s===c.s);}m=S.pc.find(c=>!c.em&&!EX.montar.serve(c));}
   else if(p.tipo==='tracar'){const A=EX.tracar.atual();if(A){const L=A.filter(a=>!a.ok);r.risco=L.filter((_,i)=>i%5===0||i===L.length-1).map(a=>P(a.x,a.y));q=L[0];}}
-  r.a=q&&P(q.x,q.y);r.b=z&&P(z.x,z.y);r.m=m&&P(m.x,m.y);r.sig=JSON.stringify([S.i,S.err,S.acesas,S.joga,!!S.certa,S.c&&S.c.map(c=>!!c.on),S.pc&&S.pc.map(c=>!!c.em),S.T&&S.T.flat().filter(a=>a.ok).length]);return r;}
+  r.a=q&&P(q.x,q.y);r.b=z&&P(z.x,z.y);r.m=m&&P(m.x,m.y);r.sig=JSON.stringify([S.i,S.err,!!S.certa,S.pc&&S.pc.map(c=>!!c.em),S.T&&S.T.flat().filter(a=>a.ok).length]);return r;}
  if(scene==='jogo'){r.g=F.g;r.n=S.n;r.win=!!winT;let d=null;try{d=SC[F.g].dica();}catch(e){r.erro=e.message;}
   if(d){r.a=P(d.de.x,d.de.y);r.b=d.para&&P(d.para.x,d.para.y);r.gesto=d.gesto;}
   const L=S.b&&S.b.length!==undefined?S.b:S.it||S.pd||[],w=Array.isArray(L)&&d&&L.filter(o=>o&&o.x&&!o.em&&!o.ok&&dist(o,d.de)>150);if(w&&w.length){const o=w[Math.random()*w.length|0];r.m=P(o.x,o.y);}
