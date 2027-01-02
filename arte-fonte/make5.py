@@ -115,6 +115,16 @@ def vagalume():
     for z in (-.25,-.7): torus((0,.1,z),.74 if z>-.5 else .7,.05,mat('F2B92E',.5,.1),(0,0,0),(1,.9,1))
     for s in (-1,1): ball((s*.95,.35,.1),(.62,.1,.95),mat('DDF2FF',.15,0,coat=1),(0,s*.55,0)); tube([(s*.25,0,1.1),(s*.5,-.1,1.6)],.05,k); ball((s*.5,-.1,1.65),.11,mat('FFD23F',.4,0))
     both(lambda s: eye(s*.3,-.5,.68,.2)); both(lambda s: cheek(s*.5,-.48,.38)); smile(-.66,.36,.13,.07)
+def abelha():
+    am,k=mat('FFC928',.5,.4,coat=.2),mat('4A342B',.6,.4)
+    ball((0,.15,-.55),(1.0,.9,1.0),am)
+    for z,r in ((-.3,.97),(-.85,.94)): torus((0,.15,z),r-.06,.15,k,(0,0,0),(1,.9,1))
+    ball((0,.15,-1.55),(.14,.14,.2),k); ball((0,-.1,.75),(1.02,.88,.9),am)
+    for s in (-1,1):
+        ball((s*1.35,.45,.05),(.85,.14,.6),mat('DDF2FF',.2,.1,coat=1),(0,s*-.5,0)); ball((s*1.15,.4,-.65),(.55,.12,.4),mat('C6E8FA',.2,.1,coat=1),(0,s*.45,0))
+        tube([(s*.35,0,1.5),(s*.5,-.1,1.95),(s*.72,-.15,2.1)],.07,k); ball((s*.72,-.15,2.12),.17,k)
+        ball((s*.72,-.6,-.3),(.24,.24,.24),am); ball((s*.42,-.5,-1.4),(.25,.3,.2),k)
+    both(lambda s: eye(s*.38,-.72,.9,.27)); both(lambda s: cheek(s*.68,-.72,.5)); smile(-.93,.55,.2,.12)
 def lua():
     n=40; V=[]; F=[]; d=.55
     for i in range(n+1):  # tira de quatro pontos por passo: meia-lua deitada
@@ -128,8 +138,8 @@ def lua():
     b=o.modifiers.new('b','BEVEL'); b.width=.16; b.segments=6; b.limit_method='ANGLE'
     for p in me.polygons: p.use_smooth=True
     for x,z,r in ((-1.2,-1.9,.3),(.6,-2.2,.38),(1.7,-1.4,.24)): ball((x,-.55,z),(r,.06,r),mat('F2C964',.7,.3))
-OBJ=dict(copa=copa,toca=toca,terra=terra,regador=regador,broto=broto,planta=planta,balde=balde,copo=copo,rede=rede,nenufar=nenufar,lotus=lotus,ninho=ninho,casquinha=casquinha,gelado_rosa=gelado('FF8FB0',1),gelado_amarelo=gelado('FFD84F',2),gelado_azul=gelado('7CC8F2',3),barco=barco,ilha=ilha,torre=torre,castelo=castelo,pazinha=pazinha,lanterna=lanterna,vagalume=vagalume,lua=lua)
-VIEW=dict(copa=(0,0),toca=(0,34),terra=(0,24),regador=(0,14),broto=(0,4),planta=(0,4),balde=(0,18),copo=(0,10),rede=(0,0),nenufar=(0,46),lotus=(0,24),ninho=(0,38),casquinha=(0,6),gelado_rosa=(0,4),gelado_amarelo=(0,4),gelado_azul=(0,4),barco=(0,8),ilha=(0,20),torre=(0,14),castelo=(0,10),pazinha=(8,0),lanterna=(0,24),vagalume=(0,6),lua=(0,0))
+OBJ=dict(copa=copa,toca=toca,terra=terra,regador=regador,broto=broto,planta=planta,balde=balde,copo=copo,rede=rede,nenufar=nenufar,lotus=lotus,ninho=ninho,casquinha=casquinha,gelado_rosa=gelado('FF8FB0',1),gelado_amarelo=gelado('FFD84F',2),gelado_azul=gelado('7CC8F2',3),barco=barco,ilha=ilha,torre=torre,castelo=castelo,pazinha=pazinha,lanterna=lanterna,vagalume=vagalume,abelha=abelha,lua=lua)
+VIEW=dict(copa=(0,0),toca=(0,34),terra=(0,24),regador=(0,14),broto=(0,4),planta=(0,4),balde=(0,18),copo=(0,10),rede=(0,0),nenufar=(0,46),lotus=(0,24),ninho=(0,38),casquinha=(0,6),gelado_rosa=(0,4),gelado_amarelo=(0,4),gelado_azul=(0,4),barco=(0,8),ilha=(0,20),torre=(0,14),castelo=(0,10),pazinha=(8,0),lanterna=(0,24),vagalume=(0,6),abelha=(0,4),lua=(0,0))
 # amigos a dormir: o mesmo desenho, de olhos fechados
 _eye=eye
 def dorme(f):
