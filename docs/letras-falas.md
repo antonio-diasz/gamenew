@@ -3,7 +3,7 @@
 Gerado por `python3 tools/letras.py falas`. Para trocar a voz do aparelho por uma gravação, pôr `audio/<chave>.mp3` e rodar `python3 src/build.py`.
 Uma lição só passa a usar gravações quando **todas** as falas dela existirem, para não misturar duas vozes.
 
-517 falas. A coluna "Lição" diz onde cada uma aparece primeiro.
+521 falas. A coluna "Lição" diz onde cada uma aparece primeiro.
 
 | Chave | Dizer | Lição |
 |---|---|---|
@@ -130,14 +130,21 @@ Uma lição só passa a usar gravações quando **todas** as falas dela existire
 | `l_pato_rima_com_quem` | Pato rima com quem? | 2.4 |
 | `l_pato_gato` | Pato, gato. | 2.4 |
 | `l_vaca_rima_com_quem` | Vaca rima com quem? | 2.4 |
+| `l_barraca` | Barraca! | 2.4 |
+| `l_porco` | Porco! | 2.4 |
 | `l_vaca_barraca` | Vaca, barraca. | 2.4 |
 | `l_gato_rima_com_quem` | Gato rima com quem? | 2.4 |
+| `l_prato` | Prato! | 2.4 |
+| `l_flor` | Flor! | 2.4 |
 | `l_gato_prato` | Gato, prato. | 2.4 |
 | `l_quem_comeca_igual_a_bola` | Quem começa igual a bola? | 2.5 |
+| `l_bone` | Boné! | 2.5 |
 | `l_bola_bone` | Bola, boné. | 2.5 |
 | `l_quem_comeca_igual_a_casa` | Quem começa igual a casa? | 2.5 |
+| `l_carro` | Carro! | 2.5 |
 | `l_casa_carro` | Casa, carro. | 2.5 |
 | `l_quem_comeca_igual_a_banana` | Quem começa igual a banana? | 2.5 |
+| `l_balao` | Balão! | 2.5 |
 | `l_banana_balao` | Banana, balão. | 2.5 |
 | `l_a` | Á. | 3.1 |
 | `l_a_de_abelha` | Á, de abelha. | 3.1 |
@@ -317,7 +324,6 @@ Uma lição só passa a usar gravações quando **todas** as falas dela existire
 | `l_isso_na` | Isso! Ná. | 5.3 |
 | `l_monte_a_palavra_bola` | Monte a palavra bola. | 5.4 |
 | `l_monte_a_palavra_bone` | Monte a palavra boné. | 5.4 |
-| `l_bone` | Boné! | 5.4 |
 | `l_monte_a_palavra_banana` | Monte a palavra banana. | 5.4 |
 | `l_isso_bola` | Isso! Bola. | 5.4 |
 | `l_isso_bone` | Isso! Boné. | 5.4 |
@@ -459,7 +465,6 @@ Uma lição só passa a usar gravações quando **todas** as falas dela existire
 | `l_dois_r_som_forte_carro` | Dois R, som forte: carro. | 8.2 |
 | `l_monte_a_palavra_carro` | Monte a palavra carro. | 8.2 |
 | `l_s_rro2` | rrô | 8.2 |
-| `l_carro` | Carro! | 8.2 |
 | `l_isso_carro` | Isso! Carro. | 8.2 |
 | `l_c_com_rabinho_laco` | C com rabinho: laço. | 8.3 |
 | `l_monte_a_palavra_laco` | Monte a palavra laço. | 8.3 |
@@ -479,7 +484,6 @@ Uma lição só passa a usar gravações quando **todas** as falas dela existire
 | `l_maca` | Maçã! | 8.5 |
 | `l_monte_a_palavra_balao` | Monte a palavra balão. | 8.5 |
 | `l_s_la3o` | lão | 8.5 |
-| `l_balao` | Balão! | 8.5 |
 | `l_isso_maca` | Isso! Maçã. | 8.5 |
 | `l_isso_balao` | Isso! Balão. | 8.5 |
 | `l_esse_e_o_balao` | Esse é o balão. | 8.5 |

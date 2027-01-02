@@ -148,7 +148,7 @@
   {"id": "6.3", "titulo": "Letra V", "receita": "familia", "itens": ["V"]},
   {"id": "6.4", "titulo": "Ler e montar", "receita": "palavras", "itens": ["VACA", "SAPO", "CACÁ"]}
  ]},
- {"nome": "G, M e J", "dica": "Deixe a criança ler sozinha, sem pressa e sem corrigir.", "licoes": [
+ {"nome": "G, M e J", "dica": "Deixe ler sem pressa. Se travar, leia junto.", "licoes": [
   {"id": "7.1", "titulo": "Letra G", "receita": "familia", "itens": ["G"]},
   {"id": "7.2", "titulo": "Letra M", "receita": "familia", "itens": ["M"]},
   {"id": "7.3", "titulo": "Letra J", "receita": "familia", "itens": ["J"]},

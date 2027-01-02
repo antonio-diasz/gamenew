@@ -164,7 +164,9 @@ function pedidoDe(p){switch(p.tipo){
  case'montar':return[fala('Monte a palavra '+daPalavra(p.w)+'.')];
  case'ler':return[fala('Leia e toque na figura.')];/* nunca diz a palavra antes */}
  const v=p.certa.v;switch(p.q){case'fig':return[fala('Toque '+EM[artigo(v)]+semArtigo(v)+'.',velha('find_',v))];case'letra':return[fala('Toque na letra '+nomeLetra(v)+'.',0,'Toque na letra '+v+'.')];case'sil':return[fala('Toque no '+falaSil(v)+'.',0,'Toque no '+v+'.')];
-  case'comeca':return[fala('Qual começa com '+nomeLetra(p.de.v)+'?',0,'Qual começa com '+p.de.v+'?')];case'rima':return[fala(maius(semArtigo(p.de.v))+' rima com quem?')];default:return[fala('Quem começa igual a '+semArtigo(p.de.v)+'?')];}}
+  case'comeca':return[fala('Qual começa com '+nomeLetra(p.de.v)+'?',0,'Qual começa com '+p.de.v+'?')];case'rima':return[fala(maius(semArtigo(p.de.v))+' rima com quem?'),...nomesDe(p)];default:return[fala('Quem começa igual a '+semArtigo(p.de.v)+'?'),...nomesDe(p)];}}
+/* rima e começo igual: a voz nomeia as opções na ordem da tela, uma fala por nome */
+const nomesDe=p=>p.ops.map(o=>fala(maius(semArtigo(o.v))+'!'));
 function certoDe(p){switch(p.tipo){
  case'conhecer':return[];case'pedacinhos':return[fala(maius(semArtigo(p.fig))+'!')];case'tracar':return[fala('Letra '+nomeLetra(p.c)+'!')];
  case'montar':return[...p.p.map(q=>q.f),fala(maius(daPalavra(p.w))+'!')];case'ler':return[fala('Isso! '+maius(daPalavra(p.w))+'.')];}

@@ -81,7 +81,7 @@ async def main():
     for s in ('lixo{','null','7','{"f":"x","viu":3}','{"f":["1.1","constructor","__proto__",7,"1.1"],"viu":["<img>"]}'):
       await pg.evaluate("s=>localStorage.setItem('passeio-caca-letras-1',s)",s);await pg.reload();await pg.wait_for_timeout(500);await pg.evaluate(JOGO)
       r=await pg.evaluate("()=>{go('letras');quadro_(6);return[FEITO.f.filter(i=>!LICAO.has(i)).length+FEITO.viu.length,scene];}");ver('guardado estranho: '+s[:30],r==[0,'letras'] and not pg.erros,[r,pg.erros[:2]])
-    p2=await pg.context.new_page();await p2.goto(PAGINA);await p2.wait_for_timeout(600);await p2.evaluate(JOGO);await pg.evaluate("joga('1.2','dica')");await p2.evaluate("joga('3.1','dica')")
+    p2=await pg.context.new_page();await p2.goto(PAGINA);await p2.wait_for_timeout(600);await p2.evaluate(JOGO);await pg.evaluate("joga('1.2','dica')");await p2.wait_for_timeout(800);await p2.evaluate("joga('3.1','dica')");await p2.wait_for_timeout(800)
     r=await p2.evaluate("JSON.parse(localStorage.getItem('passeio-caca-letras-1')).f.sort()");ver('duas abas abertas não perdem lições',r==['1.1','1.2','3.1'],r)
     await b.close()
   print('falhas:',falhou or 'nenhuma');sys.exit(bool(falhou))
